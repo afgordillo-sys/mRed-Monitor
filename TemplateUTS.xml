@@ -25,14 +25,13 @@
                 'Operaciones – Obligatorio' as MAP_TITLE_OPER,
                 (select COUNT(1) from gen_uts_operaciones mea where mea.NUMEROORDEN=O.NUMEROORDEN and mea.BAJA=0) AS MAP_VER_OPER,
                 'Contadores – Obligatorio' as MAP_TITLE_CONT,
-                (select count(1) from gen_ot_cabecera O2
-				INNER JOIN gen_uts_puntosmedidaequipo gup ON gup.TIPO_PTO_MEDIDA='C' AND gup.COD_EQUIPO=O2.CODIGO_EQUIPO
-				inner join gen_uts_medicionequipos me on  gup.COD_EQUIPO=O2.CODIGO_EQUIPO AND me.PUNTO_MEDIDA = gup.PUNTO_MEDIDA AND me.NUMEROORDEN=O2.NUMEROORDEN
-				WHERE O2.NUMEROORDEN=O.NUMEROORDEN and O2.TASK_ID=O.TASK_ID) AS MAP_VER_CONT,
+                (select count(1) from gen_uts_medicionequipos me
+				INNER JOIN gen_uts_puntosmedidaequipo gup ON gup.TIPO_PTO_MEDIDA='C' AND gup.COD_EQUIPO=me.COD_EQUIPO AND gup.PUNTO_MEDIDA=me.PUNTO_MEDIDA
+				WHERE me.NUMEROORDEN=O.NUMEROORDEN AND me.BAJA=0) AS MAP_VER_CONT,
                 'Anomalías – Obligatorio' as MAP_TITLE_ANOM,
                 (select COUNT(1) from gen_uts_an_anomalias mea where (mea.NUMEROORDEN=O.NUMEROORDEN or mea.ORDEN_ORIGEN=O.NUMEROORDEN) AND mea.BAJA=0) AS MAP_VER_ANOM,
                 'Galería OT – Opcional' as MAP_TITLE_GALERIA,
-                (select COUNT(1) from gen_ot_fotos mea where mea.NUMEROORDEN=O.NUMEROORDEN and mea.BAJA=0 and mea.TIPO not in ('EVIDENCIAS_UTS','EVIDENCIAS_PREV_UTS')) AS MAP_VER_GALERIA		
+                (select COUNT(1) from gen_ot_fotos mea where mea.NUMEROORDEN=O.NUMEROORDEN and mea.BAJA=0 and IFNULL(mea.CLAVE_MODELO,'')='' and IFNULL(mea.TIPO,'') not in ('EVIDENCIAS_UTS','EVIDENCIAS_PREV_UTS') and substring_index(lower(mea.NOMBRE_FICHERO),'.',-1) in ('png','jpg','jpeg')) AS MAP_VER_GALERIA		
 ,
 		'Estudio de Inundabilidad' AS MAP_TITLE_INUNDABILIDAD,
 		(SELECT COUNT(1) FROM gen_inundabilidad_ot_bloques_rev ir
@@ -174,7 +173,7 @@
 				<prop name="MAP_LITERAL_GALERIA" disablevisible="MAP_VER_GALERIA&gt;0" text-border="true" text-border-left="true" text-border-bottom="true" text-border-right="true" type="TL" title="  Sin Fotos  " width="100%" height="15p"	align="left" lines="1" bgcolor="#e3eadf" font-size="9" text-border-color="#000000" />
 	
                 <prop name="MAP_GALERIA" disablevisible="MAP_VER_GALERIA=0" grid-column="4" viewmode="grid" content="@Galeria"  type="Z"/>
-                <content name="@Galeria" src="FotosOt" filter="F.NUMEROORDEN='##FLD_NUMEROORDEN##' AND F.CLAVE_MODELO is null AND F.TIPO not in ('EVIDENCIAS_UTS','EVIDENCIAS_PREV_UTS') AND F.BAJA=0 and substring_index(lower(F.NOMBRE_FICHERO),'.',-1) in ('png','jpg','jpeg')"/>
+                <content name="@Galeria" src="FotosOt" filter="F.NUMEROORDEN='##FLD_NUMEROORDEN##' AND IFNULL(F.CLAVE_MODELO,'')='' AND IFNULL(F.TIPO,'') not in ('EVIDENCIAS_UTS','EVIDENCIAS_PREV_UTS') AND F.BAJA=0 and substring_index(lower(F.NOMBRE_FICHERO),'.',-1) in ('png','jpg','jpeg')"/>
 
 	
 				<break-page />
@@ -228,6 +227,8 @@
 		replace(mea.CLAVE_MODELO,'#','') as MAP_CLAVE_MODELO_2,
         CONCAT('  ',CONCAT_WS(' - ',mea.CLAVE_MODELO,NULLIF(mea.TEXTO_CLAVE_MODELO,''))) AS MAP_CLAVE_MODELO,
         CONCAT('  ',IFNULL(EO.TEXTO,mea.STATUS)) AS MAP_STATUS,
+        CONCAT('  ',TRIM(mea.JUSTIFICACION_NO_MED)) AS MAP_JUSTIFICACION_OPER,
+        CASE WHEN IFNULL(TRIM(mea.JUSTIFICACION_NO_MED),'') = '' THEN 0 ELSE 1 END AS MAP_VER_JUSTIFICACION_OPER,
         CONCAT('  ',CASE WHEN mea.CLAVE_MODELO LIKE '%#' THEN 'Si' ELSE 'No' END) AS MAP_INFORME_ADICIONAL,		
 		(SELECT COUNT(1) from gen_uts_medicionequipos m WHERE m.NUMEROORDEN=mea.NUMEROORDEN AND m.POSICION_MEDIDA LIKE CONCAT(replace(mea.CLAVE_MODELO,'#',''),'%') AND m.BAJA=0) as MAP_NUM_MEDICIONES_EQUIPO,
         (SELECT COUNT(1) from gen_ot_fotos F where F.NUMEROORDEN=mea.NUMEROORDEN AND F.TIPO='EVIDENCIAS_PREV_UTS' AND F.BAJA=0 AND F.CLAVE_MODELO=mea.CLAVE_MODELO) AS MAP_NUM_FOTOS_PREV,
@@ -248,7 +249,11 @@
 
 		<prop name="MAP_TL_STATUS" text-border="true" text-border-left="true" text-border-bottom="true" type="TL" width="30%" height="15p"	title="  Estado  " align="center" bgcolor="#e3eadf" lines="1" font-size="9" text-border-color="#000000" />
 		<prop name="MAP_STATUS" text-border="true" text-border-left="true" text-border-bottom="true" text-border-right="true" type="T" width="70%" height="15p"	align="left" lines="1"  newline="false" bgcolor="#e3eadf" font-size="9" text-border-color="#000000" />
-			
+
+		<!-- Justificación obligatoria en la app para "No aplica" / "Pendiente" -->
+		<prop name="MAP_TL_JUSTIFICACION_OPER" disablevisible="MAP_VER_JUSTIFICACION_OPER=0" text-border="true" text-border-left="true" text-border-bottom="true" type="TL" width="30%" height="15p"	title="  Justificación  " align="center" bgcolor="#e3eadf" lines="1" font-size="9" text-border-color="#000000" />
+		<prop name="MAP_JUSTIFICACION_OPER" disablevisible="MAP_VER_JUSTIFICACION_OPER=0" text-border="true" text-border-left="true" text-border-bottom="true" text-border-right="true" type="T" width="70%" height="15p"	align="left" lines="1"  newline="false" bgcolor="#e3eadf" font-size="9" text-border-color="#000000" />
+
 		<prop name="MAP_TL_INFORME_ADICIONAL" text-border="true" text-border-left="true" text-border-bottom="true" type="TL" width="30%" height="15p"	title="  Informe adicional  " align="center" bgcolor="#ffffff" lines="1" font-size="9" text-border-color="#000000" />
 		<prop name="MAP_INFORME_ADICIONAL" text-border="true" text-border-left="true" text-border-bottom="true" text-border-right="true" type="T" width="70%" height="15p"	align="left" lines="1"  newline="false" bgcolor="#ffffff" font-size="9" text-border-color="#000000" />
 		
@@ -348,10 +353,10 @@
 				WHEN me.REINICIAR_VALOR IS NULL THEN 'No'
 				ELSE 'No'
 				END ) AS MAP_REINICIAR_VALOR from gen_ot_cabecera O
-			INNER JOIN gen_uts_puntosmedidaequipo gup ON gup.TIPO_PTO_MEDIDA='C' AND gup.COD_EQUIPO=O.CODIGO_EQUIPO
-			inner join gen_uts_medicionequipos me on  gup.COD_EQUIPO=O.CODIGO_EQUIPO AND me.PUNTO_MEDIDA = gup.PUNTO_MEDIDA AND me.NUMEROORDEN=O.NUMEROORDEN
-			inner join gen_uts_equipo eq on eq.cod_equipo = me.cod_equipo
-			INNER JOIN gen_maestro_uts_posiciones_medida mpm on mpm.COD_POS_MEDIDA=gup.POSICION_MEDIDA"
+			inner join gen_uts_medicionequipos me on me.NUMEROORDEN=O.NUMEROORDEN
+			INNER JOIN gen_uts_puntosmedidaequipo gup ON gup.TIPO_PTO_MEDIDA='C' AND gup.COD_EQUIPO=me.COD_EQUIPO AND gup.PUNTO_MEDIDA=me.PUNTO_MEDIDA
+			left join gen_uts_equipo eq on eq.cod_equipo = me.cod_equipo
+			LEFT JOIN gen_maestro_uts_posiciones_medida mpm on mpm.COD_POS_MEDIDA=gup.POSICION_MEDIDA"
 					lmargin="10p" rmargin="10p" tmargin="10p" filter="" show-header="false">
 
 		<frame name="frmCONT" width="100%" tmargin="15p">
