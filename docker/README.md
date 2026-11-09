@@ -8,8 +8,11 @@ MRED de un entorno **ya dentro**. Solo llegan aparte los secretos y los datos.
 | `int` | `<ver>-intg` | `docker/config/int/appsettings.Docker.json` |
 | `prod` | `<ver>-prod` | `docker/config/prod/appsettings.Docker.json` |
 
-`<ver>` es la versión de XoneMonitorCore (`M.A.B.C`). Nunca se etiqueta `latest` ni se hace
-push desde aquí: eso se decide aparte y con OK expreso.
+`<ver>` es la versión de XoneMonitorCore (`M.A.B.C`). `build_image.py` nunca etiqueta `latest` ni
+hace push: eso se decide aparte y con OK expreso.
+
+**`latest`** apunta a `<ver>-intg`, como en ITF (`<ver>-itfcore-intg`). Antes apuntaba a la imagen
+genérica. Solo se mueve con OK expreso, al sacar una versión. Ahora: `10.1.0.0-intg`, solo en local.
 
 ## Qué va dentro y qué fuera
 
