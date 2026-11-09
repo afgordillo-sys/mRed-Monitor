@@ -741,7 +741,7 @@
     {
       "name": "I_FILL_EXCEL",
       "cron-expression": "0 */5 * * * *",
-      "enable": true,
+      "enable": "{{I_FILL_EXCEL_ENABLED}}",
       "type": "groupby",
       "sql": {
         "value": "SELECT c.ID,c.ROWID AS ROWID_CABECERA, c.EXPEDIENTE, m.COLECCION, r.CAMPO, r.VALOR, r.ARCHIVO FROM gen_formulario_cabecera c join gen_rec_ot_cabecera rec on rec.COD_REC_OT_CABECERA  = c.COD_REC_OT_CABECERA AND rec.COD_ESTADO=2 AND rec.PROCESADO=1       JOIN gen_maestro_formulario m ON m.ROWID = c.ROWID_FORMULARIO        JOIN gen_formulario_respuestas r ON r.ROWID_CABECERA = c.ROWID AND r.BAJA = 0        WHERE c.BAJA = 0 and  c.PROCESADO_EXCEL=0      ORDER BY c.ROWID, r.ID",

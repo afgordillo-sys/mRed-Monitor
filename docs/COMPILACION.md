@@ -154,7 +154,8 @@ de un entorno es editar **una sola línea**.
 | `REPLICA_FILES` | Carpeta de ficheros replicados, incluye el código de repositorio | texto | 27 |
 | `REPOSITORY_PATH` | Raíz de `xonerepository/`, para rutas de borrado de ficheros | texto | 3 |
 | `DB_SCHEMA` | Esquema de base de datos, dentro de consultas SQL | texto | 3 |
-| `HEALTHZ_HOST` | Host del endpoint de healthcheck | texto | 1 |
+| `HEALTHZ_HOST` | Host del endpoint de healthcheck (en la imagen Docker se sustituye por `URLMREDAPI`, ver `docker/README.md`) | texto | 1 |
+| `I_FILL_EXCEL_ENABLED` | Activa `I_FILL_EXCEL` (`monitor_otros.json`): solo int tiene `FORMS`, `OUT` y `formularios/` | **booleano** | 1 |
 | `<CHECKING>_ENABLED` | 13 flags, uno por checking. Ver abajo | **booleano** | 13 |
 | `BORRADOLOGS_API` | Acción de borrado de logs de la API: existe en int, no en prod | **objeto JSON** | 1 |
 | `VHOST` | Host del vhost. No se usa directo, solo dentro de otras claves | texto | — |
@@ -202,6 +203,10 @@ fichero. Eso deja dos formas y ninguna sirve por sí sola:
 
 | Forma en la fuente | ¿Fuente válida? | Salida |
 |--------------------|-----------------|--------|
+Aparte, `I_FILL_EXCEL` (`monitor_otros.json`) va al revés: `I_FILL_EXCEL_ENABLED` es `true` en
+integración y `false` en producción, porque en prod no existen `GlobalParameters.FORMS`/`OUT`
+ni la carpeta `Monitor/formularios/`.
+
 | `"enable": {{FLAG}}` | **No.** El fichero deja de parsear | `true` — correcto |
 | `"enable": "{{FLAG}}"` | Sí | `"true"` — **cadena, tipo incorrecto** |
 
