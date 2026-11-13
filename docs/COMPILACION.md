@@ -76,6 +76,21 @@ protegidas ni leerlas como fuente.
 **Reparto en destino.** Los `monitor_*.json` van a `dist/<entorno>/config/`, replicando la
 disposición real del servidor. Cualquier otro fichero va a `dist/<entorno>/`.
 
+**Recursos (`resources/`).** Lo que haya dentro de `resources/` (imágenes, plantillas
+HTML de Scriban, etc.) se copia **tal cual, byte a byte**, a la raíz de `dist/<entorno>/`.
+No se sustituye ningún `{{...}}` ni se valida nada. Las subcarpetas se conservan:
+`resources/img/logo.png` acaba en `dist/<entorno>/img/logo.png`. Se saltan los ficheros y
+carpetas que empiezan por `.`, así un `.gitkeep` mantiene la carpeta en git sin copiarse.
+Si un recurso tiene el mismo destino que un fichero compilado, es **error**.
+
+> Un `.html` en la raíz **se compila** (sustituye placeholders). En `resources/` **se copia
+> sin tocar**. `resources/` se versiona: no metas ahí secretos como la credencial de Firebase.
+
+**Build incremental.** Por defecto un fichero solo se escribe en `dist/` si es nuevo o si
+su contenido ha cambiado. Lo que no cambia conserva su fecha. El resumen lista lo nuevo
+(`+`) y lo modificado (`~`): **es justo lo que hay que subir**. `--all` reescribe todo.
+Los ficheros que están en `dist/` y ya no tienen fuente se avisan, pero no se borran.
+
 **Sintaxis de placeholder.** `{{CLAVE}}`, con una regex deliberadamente estricta:
 
 ```
@@ -188,6 +203,10 @@ encendidos en producción**, para que integración no genere alertas:
 | `I_PROCESADO99_MAS1HORA_HOY` | `false` | `true` |
 | `I_RESUMEN_DIARIO` | `false` | `true` |
 
+Aparte, `I_FILL_EXCEL` (`monitor_otros.json`) va al revés: `I_FILL_EXCEL_ENABLED` es `true` en
+integración y `false` en producción, porque en prod no existen `GlobalParameters.FORMS`/`OUT`
+ni la carpeta `Monitor/formularios/`.
+
 Cada uno tiene su propia clave, así que encender o apagar cualquiera es editar una línea
 del `.env` de ese entorno, sin afectar a los demás.
 
@@ -203,10 +222,6 @@ fichero. Eso deja dos formas y ninguna sirve por sí sola:
 
 | Forma en la fuente | ¿Fuente válida? | Salida |
 |--------------------|-----------------|--------|
-Aparte, `I_FILL_EXCEL` (`monitor_otros.json`) va al revés: `I_FILL_EXCEL_ENABLED` es `true` en
-integración y `false` en producción, porque en prod no existen `GlobalParameters.FORMS`/`OUT`
-ni la carpeta `Monitor/formularios/`.
-
 | `"enable": {{FLAG}}` | **No.** El fichero deja de parsear | `true` — correcto |
 | `"enable": "{{FLAG}}"` | Sí | `"true"` — **cadena, tipo incorrecto** |
 
@@ -354,19 +369,26 @@ python build.py                 # compila todos los entornos detectados
 python build.py -e prod         # solo prod
 python build.py -e int prod     # varios entornos
 python build.py --list          # lista los entornos detectados
-python build.py --check         # valida sin escribir nada (dry-run)
-python build.py --clean         # borra dist/ antes de compilar
+python build.py --check         # valida y lista lo que se escribiria, sin escribir (dry-run)
+python build.py --all           # reescribe todo aunque no haya cambiado
+python build.py --clean         # borra dist/<entorno>/ de los entornos elegidos antes de compilar
 python build.py --help          # ayuda
 ```
 
-Salida de una compilación correcta:
+Salida de una compilación correcta (incremental, solo lo cambiado):
 
 ```
-Compilando 27 fichero(s) para: int, prod
-[int] OK: 27 fichero(s) escritos en dist/int/, 121 sustitucion(es)
-[prod] OK: 27 fichero(s) escritos en dist/prod/, 121 sustitucion(es)
+Compilando 23 fichero(s) + 1 recurso(s) para: int, prod (solo lo cambiado)
+[int] OK: 23 compilado(s) + 1 recurso(s), 136 sustitucion(es); 2 cambiados en dist/int/ (1 nuevo(s), 1 modificado(s))
+    + ide_iberdrola.png
+    ~ TemplateAp.xml
+[prod] OK: 23 compilado(s) + 1 recurso(s), 136 sustitucion(es); 2 cambiados en dist/prod/ (1 nuevo(s), 1 modificado(s))
+    + ide_iberdrola.png
+    ~ TemplateAp.xml
 Terminado sin errores.
 ```
+
+Las líneas `+` (nuevo) y `~` (modificado) son lo que hay que subir al servidor.
 
 El comando devuelve **código de salida 0** si todo fue bien y **1** si hubo cualquier error,
 así que sirve tal cual en un script o en integración continua.
@@ -402,10 +424,13 @@ corrige antes de seguir.
 ### 3. Compilar
 
 ```bash
-python build.py --clean
+python build.py
 ```
 
-`--clean` garantiza que no quede en `dist/` ningún fichero de una compilación anterior.
+Anota los `+` y `~` del resumen: es lo que vas a subir. **No uses `--clean` por costumbre**:
+borra `dist/<entorno>/` y todo saldría como nuevo, con lo que se pierde la referencia de qué
+ha cambiado. Úsalo solo para limpiar huérfanos (ficheros que ya no tienen fuente, que el
+build avisa pero no borra).
 
 ### 4. Revisar el resultado
 
@@ -457,10 +482,14 @@ Se sube el contenido de `dist/<entorno>/` respetando la estructura:
 |--------|------------------------|
 | `dist/prod/*.xml` | `/var/www/vhosts/xoneidecore.com/core/xonemonitorcore/Monitor/` |
 | `dist/prod/config/monitor_*.json` | la carpeta `config/` del monitor |
+| `dist/prod/<recursos>` (imágenes, html…) | `Monitor/`, junto a los `.xml` |
 
-> Las imágenes (`ide_iberdrola.png`, `Apoyo_Etiquetado_*.png`, `carta_*.png`), la plantilla
-> `Resumen_diario_plantilla.html` y la credencial de Firebase ya están en el servidor y no
-> forman parte de la compilación.
+Basta con subir lo que el build marcó con `+` o `~`.
+
+> Las imágenes y plantillas que se pongan en `resources/` sí forman parte del build. Las que
+> aún no estén ahí (`ide_iberdrola.png`, `Apoyo_Etiquetado_*.png`, `carta_*.png`,
+> `Resumen_diario_plantilla.html`) siguen solo en el servidor. La credencial de Firebase
+> **nunca** debe ir a `resources/`, porque esa carpeta se versiona.
 
 ### 6. Commitear la fuente
 

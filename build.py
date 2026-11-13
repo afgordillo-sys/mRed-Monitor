@@ -5,16 +5,26 @@ Toma los .xml / .json / .html de la raiz del repositorio, sustituye los
 placeholders {{CLAVE}} por el valor del entorno correspondiente y escribe
 el resultado en dist/<entorno>/, replicando la disposicion del servidor.
 
+Ademas, todo lo que haya dentro de resources/ (imagenes, plantillas HTML,
+etc.) se copia TAL CUAL, byte a byte y sin sustituir nada, a la raiz de
+dist/<entorno>/. Las subcarpetas de resources/ se conservan.
+
+Por defecto es INCREMENTAL: un fichero solo se reescribe si lo generado difiere
+de lo que ya hay en dist/ (o si aun no existe). Lo que no cambia conserva su fecha,
+y el resumen lista lo nuevo (+) y lo modificado (~), que es lo que hay que subir.
+Con --all se reescribe todo.
+
 Las carpetas config/ y env/ son de solo lectura: este script nunca escribe
-en ellas. Solo lee el nivel superior de la raiz y escribe en dist/.
+en ellas. Solo lee el nivel superior de la raiz y resources/, y escribe en dist/.
 
 Uso:
     python build.py                 compila todos los entornos detectados
     python build.py -e prod         solo prod
     python build.py -e int prod     varios entornos
+    python build.py --all           reescribe todo aunque no haya cambiado
     python build.py --list          lista los entornos detectados
     python build.py --check         valida sin escribir nada
-    python build.py --clean         borra dist/ antes de compilar
+    python build.py --clean         borra dist/<entorno>/ antes de compilar
 """
 
 from __future__ import annotations
@@ -35,6 +45,9 @@ EXTENSIONS = {".xml", ".json", ".html"}
 
 # Los monitor_*.json viven bajo config/ en el servidor.
 CONFIG_PREFIX = "monitor_"
+
+# Recursos que se copian sin procesar a la raiz de dist/<entorno>/.
+RESOURCES = ROOT / "resources"
 
 # Placeholder de compilacion: solo MAYUSCULAS, digitos y _ , sin espacios.
 # Deliberadamente estricto para no colisionar con Scriban, que siempre lleva
@@ -171,6 +184,25 @@ def discover_sources() -> list[Path]:
     ]
 
 
+def discover_resources() -> list[tuple[Path, Path]]:
+    """Ficheros de resources/, recursivo. Devuelve (origen, ruta relativa).
+
+    Se saltan los ficheros y carpetas que empiezan por '.', asi un .gitkeep
+    puede mantener la carpeta en git sin copiarse a dist/.
+    """
+    if not RESOURCES.is_dir():
+        return []
+    found: list[tuple[Path, Path]] = []
+    for path in sorted(RESOURCES.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(RESOURCES)
+        if any(part.startswith(".") for part in rel.parts):
+            continue
+        found.append((path, rel))
+    return found
+
+
 def destination_for(source: Path, env: str) -> Path:
     """Reparte el fichero en dist/<entorno>/ o dist/<entorno>/config/."""
     if source.suffix.lower() == ".json" and source.name.startswith(CONFIG_PREFIX):
@@ -189,6 +221,31 @@ def write_output(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
         handle.write(text)
+
+
+def write_payload(path: Path, payload: str | bytes) -> None:
+    """Escribe texto compilado o bytes de un recurso."""
+    if isinstance(payload, bytes):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
+    else:
+        write_output(path, payload)
+
+
+def is_unchanged(path: Path, payload: str | bytes) -> bool:
+    """True si el fichero ya existe en dist/ con exactamente ese contenido.
+
+    Los recursos se comparan en bytes: nunca pasan por la lectura de texto,
+    que fallaria al decodificar una imagen.
+    """
+    if not path.is_file():
+        return False
+    try:
+        if isinstance(payload, bytes):
+            return path.read_bytes() == payload
+        return read_source(path) == payload
+    except (OSError, UnicodeDecodeError):
+        return False
 
 
 # --------------------------------------------------------------------------
@@ -440,7 +497,13 @@ def validate_output(source: Path, original: str, rendered: str) -> list[str]:
 # Compilacion
 # --------------------------------------------------------------------------
 
-def build_environment(env: str, sources: list[Path], check: bool) -> bool:
+def build_environment(
+    env: str,
+    sources: list[Path],
+    resources: list[tuple[Path, Path]],
+    check: bool,
+    force: bool,
+) -> bool:
     """Compila un entorno. Devuelve True si termino sin errores."""
     label = f"[{env}]"
     try:
@@ -456,7 +519,7 @@ def build_environment(env: str, sources: list[Path], check: bool) -> bool:
     total_subs = 0
     raw_injections: list[str] = []
     elementos: list[str] = []
-    pending: list[tuple[Path, str]] = []
+    pending: list[tuple[Path, str | bytes]] = []
 
     for source in sources:
         original = read_source(source)
@@ -507,6 +570,29 @@ def build_environment(env: str, sources: list[Path], check: bool) -> bool:
             errors.extend(validate_output(source, original, out.text))
         pending.append((destination_for(source, env), out.text))
 
+    # Recursos: copia literal a la raiz de dist/<entorno>/, sin sustituir nada.
+    compiled = {dest for dest, _ in pending}
+    for source, rel in resources:
+        dest = DIST / env / rel
+        if dest in compiled:
+            errors.append(
+                f"resources/{rel.as_posix()} choca con un fichero compilado "
+                f"del mismo nombre en dist/{env}/"
+            )
+            continue
+        pending.append((dest, source.read_bytes()))
+
+    # Ficheros en dist/ que ya no tienen fuente: no se borran (eso es --clean).
+    target = DIST / env
+    if target.is_dir():
+        expected = {dest for dest, _ in pending}
+        for path in sorted(p for p in target.rglob("*") if p.is_file()):
+            if path not in expected:
+                warnings.append(
+                    f"{path.relative_to(target).as_posix()} esta en dist/{env}/ "
+                    f"pero ya no tiene fuente"
+                )
+
     unused = sorted(set(values) - used)
     if unused:
         warnings.append(f"claves definidas y no usadas: {', '.join(unused)}")
@@ -526,12 +612,36 @@ def build_environment(env: str, sources: list[Path], check: bool) -> bool:
 
     # Solo se escribe si TODOS los ficheros del entorno han validado, para no
     # dejar un dist/ a medias.
-    if not check:
-        for destination, rendered in pending:
-            write_output(destination, rendered)
+    created: list[str] = []
+    modified: list[str] = []
+    for destination, payload in pending:
+        name = destination.relative_to(target).as_posix()
+        if not destination.is_file():
+            created.append(name)
+        elif force or not is_unchanged(destination, payload):
+            modified.append(name)
+        else:
+            continue
+        if not check:
+            write_payload(destination, payload)
 
-    action = "validados" if check else f"escritos en dist/{env}/"
-    print(f"{label} OK: {len(sources)} fichero(s) {action}, {total_subs} sustitucion(es)")
+    if check:
+        verb = "por escribir"
+    elif force:
+        verb = "escritos"
+    else:
+        verb = "cambiados"
+    changed = len(created) + len(modified)
+    print(
+        f"{label} OK: {len(sources)} compilado(s) + {len(resources)} recurso(s), "
+        f"{total_subs} sustitucion(es); {changed} {verb} en dist/{env}/ "
+        f"({len(created)} nuevo(s), "
+        f"{len(modified)} {'reescrito(s)' if force else 'modificado(s)'})"
+    )
+    for name in created:
+        print(f"    + {name}")
+    for name in modified:
+        print(f"    ~ {name}")
     return True
 
 
@@ -547,8 +657,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--list", action="store_true", help="lista los entornos detectados y sale"
     )
+    parser.add_argument(
+        "--all", action="store_true",
+        help="reescribe todos los ficheros aunque no hayan cambiado",
+    )
     parser.add_argument("--check", action="store_true", help="valida sin escribir nada")
-    parser.add_argument("--clean", action="store_true", help="borra dist/ antes de compilar")
+    parser.add_argument(
+        "--clean", action="store_true",
+        help="borra dist/<entorno>/ de los entornos elegidos antes de compilar",
+    )
     args = parser.parse_args(argv)
 
     available = discover_environments()
@@ -560,6 +677,8 @@ def main(argv: list[str] | None = None) -> int:
         print("Entornos detectados:")
         for env in available:
             print(f"  {env}  (.env.{env})")
+        print(f"Fuentes compilables: {len(discover_sources())}")
+        print(f"Recursos (resources/): {len(discover_resources())}")
         return 0
 
     targets = args.env or available
@@ -574,17 +693,27 @@ def main(argv: list[str] | None = None) -> int:
         print("ERROR: no hay ficheros fuente (.xml / .json / .html) en la raiz")
         return 1
 
+    resources = discover_resources()
+
+    # Solo los entornos elegidos: borrar todo dist/ con -e prod destruiria la
+    # referencia de "que ha cambiado" de los demas entornos.
     if args.clean and not args.check:
-        if DIST.exists():
-            shutil.rmtree(DIST)
-            print("dist/ borrado")
+        for env in targets:
+            folder = DIST / env
+            if folder.exists():
+                shutil.rmtree(folder)
+                print(f"dist/{env}/ borrado")
 
     mode = "Validando" if args.check else "Compilando"
-    print(f"{mode} {len(sources)} fichero(s) para: {', '.join(targets)}")
+    alcance = "todo" if args.all else "solo lo cambiado"
+    print(
+        f"{mode} {len(sources)} fichero(s) + {len(resources)} recurso(s) "
+        f"para: {', '.join(targets)} ({alcance})"
+    )
 
     ok = True
     for env in targets:
-        if not build_environment(env, sources, args.check):
+        if not build_environment(env, sources, resources, args.check, args.all):
             ok = False
 
     print("Terminado sin errores." if ok else "Terminado CON ERRORES.")

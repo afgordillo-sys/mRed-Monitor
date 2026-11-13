@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen Diario</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #ffffff;">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+            <td style="padding: 20px;">
+                <h1 style="color: #333;">Resumen Diario</h1>
+
+                <h2 style="color: #333;">Alertas Importantes</h2>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top: 10px;">
+                        {{ if data }}
+                        {{ for elm in data }}
+                        {{ if elm.MAP_CANT >= elm.MIN_COUNT_ERROR && elm.TYPE==1}}
+                        <tr>
+                            <td style="padding-bottom: 10px;">
+                                <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                    <tr>
+                                        <td style="padding: 12px 16px; background: #fff1f2; border: 1px solid #ffd7df; color: #6f1d2d;">
+                                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                                <tr>
+                                                    <td><span class="msg">{{elm.MAP_TITLE}}</span></td>
+                                                    <td align="right">
+                                                        <span style="background: #ef4444; color: #fff; padding: 4px 8px; border-radius: 999px; font-size: 12px; display: inline-block;">
+                                                            {{elm.MAP_CANT}}
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        {{ end }}
+                        {{ end }}
+                        {{ end }}
+                        </table>
+
+                            <h2 style="color: #333; margin-top: 20px;">Datos a revisar</h2>
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top: 10px;">
+                                {{ if data }}
+                                {{ for elm in data }}
+                                {{ if elm.MAP_CANT < elm.MIN_COUNT_ERROR && elm.TYPE==1 && elm.MAP_CANT > 0}}
+                                <tr>
+                                    <td style="padding-bottom: 10px;">
+                                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                            <tr>
+                                                <td style="padding: 12px 16px; background: #fff8e6; border: 1px solid #ffe9b8; color: #6a4b00;">
+                                                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                                        <tr>
+                                                            <td><span class="msg">{{elm.MAP_TITLE}}</span></td>
+                                                            <td align="right">
+                                                                <span style="background: #f59e0b; color: #fff; padding: 4px 8px; border-radius: 999px; font-size: 12px; display: inline-block;">
+                                                                    {{elm.MAP_CANT}}
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                {{ end }}
+                                {{ end }}
+                                {{ end }}
+                            </table>
+
+                            <h2 style="color: #333; margin-top: 20px;">Datos informativos</h2>
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top: 10px;">
+                                {{ if data }}
+                                {{ for elm in data }}
+                                {{ if elm.TYPE==0 }}
+                                <tr>
+                                    <td style="padding-bottom: 10px;">
+                                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                            <tr>
+                                                <td style="padding: 12px 16px; background: #eef8ff; border: 1px solid #d0ebff; color: #055160;">
+                                                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                                        <tr>
+                                                            <td><span class="msg">{{elm.MAP_TITLE}}</span></td>
+                                                            <td align="right">
+                                                                <span style="background: #0ea5e9; color: #fff; padding: 4px 8px; border-radius: 999px; font-size: 12px; display: inline-block;">
+                                                                    {{elm.MAP_CANT}}
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                {{ end }}
+                                {{ end }}
+                                {{ end }}
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+</body>
+</html>
