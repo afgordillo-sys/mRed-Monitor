@@ -267,6 +267,20 @@
 		  "actions": {
 			"actions": [
 			  {
+			  	"name": "execute-query",
+			  	"persistent-data": true,
+			  	"persistent-data-key": "RESPUESTAS",
+			  	"value": "SELECT fc.ROWID AS ROWID_CABECERA, mf.COLECCION, r.CAMPO, r.VALOR FROM gen_obra_ppi_cabecera cab INNER JOIN gen_obra_ppi_item i ON i.COD_PPI_CABECERA = cab.COD_PPI_CABECERA INNER JOIN (SELECT COD_PPI_ITEM, MAX(ID) AS ID FROM gen_formulario_cabecera WHERE IFNULL(BAJA,0) = 0 AND COD_PPI_ITEM IS NOT NULL GROUP BY COD_PPI_ITEM) ult ON ult.COD_PPI_ITEM = i.COD_PPI_ITEM INNER JOIN gen_formulario_cabecera fc ON fc.ID = ult.ID INNER JOIN gen_maestro_formulario mf ON mf.ROWID = fc.ROWID_FORMULARIO INNER JOIN gen_formulario_respuestas r ON r.ROWID_CABECERA = fc.ROWID AND IFNULL(r.BAJA,0) = 0 WHERE cab.ESTADO = 3 AND IFNULL(cab.CREACION_PDF,0) = 0 ORDER BY fc.ROWID, r.ID"
+			  },
+			  {
+			  	"name": "build-form-protocol",
+			  	"load-data": "persistent",
+			  	"persistent-data-key-load": "RESPUESTAS",
+			  	"group-by": "ROWID_CABECERA",
+			  	"form": "##GP_MONITORPATH##protocolos/##ROW_COLECCION##.xne",
+			  	"persistent-data-key": "PROTOCOLO"
+			  },
+			  {
 				"name": "create-pdf-file",
 				"template": "##GP_MONITORPATH##plantillaObra.xml",
 				"path": "##GP_REPLICAFILES####ROW_MAP_NOMBRE_FICHERO##",
