@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+  <coll name="I-M-HS-20305-A_v6" title="" filter="" sort="" special="true" class="collFormulario" type="form">
+    <group name="top" id="0" fixed="true" height="-2" min-height="360p" below-drawer="true" orientation="top" width="100%" />
+    <frame group="0" name="frmTopBarGeneral" height="260p" width="100%" />
+    <frame group="0" frame="frmTopBarGeneral" name="frmTopBar" class="background-color-green" align="top|left" width="100%" height="164p" />
+    <prop group="0" frame="frmTopBar" name="MAP_BT_VOLVER" disablevisible="MAP_VER_VOLVER=0" disableedit="MAP_HAB_VOLVER=0" method="executenode(onback)" visible="1" img="onback_icon.png" type="B" class="no-labelwidth no-margin" title=" " tmargin="30p" bmargin="30p" lmargin="30p" rmargin="30p" width="104p" height="104p" keep-aspect-ratio="true" />
+    <prop group="0" frame="frmTopBar" name="MAP_TITLE_APP" visible="1" type="TL" class="font10 color-white no-margin no-border font-bold" title="OT ##FLD_MAP_NUMEROORDEN##" width="752p" height="164p" newline="false" locked="true" align="center|center" />
+    <prop group="0" frame="frmTopBar" name="MAP_BT_ABRIR_MENU_NAVEGACION" onclick="ui.showGroup(99);" type="B" newline="false" visible="1" img="hamburger_icon.png" class="no-labelwidth" tmargin="30p" bmargin="30p" lmargin="30p" rmargin="30p" width="104p" height="104p" keep-aspect-ratio="true" />
+    <frame group="0" frame="frmTopBarGeneral" name="frmEstadoCaja" align="center|center" width="100%" class="background-color-lightgrey" framebox="false" />
+    <prop group="0" frame="frmEstadoCaja" name="MAP_SUBTITLE" align="center" newline="false" locked="true" width="70%" title="Protocolo de revisión" height="96p" class="font5 font-bold no-border color-black" type="TL" visible="1" />
+    <prop group="0" name="MAP_LINEA3" visible="1" type="TL" width="100%" height="4p" title=" " class="background-color-grey no-border" />
+    <frame group="0" name="frmEstadoPagina" align="center|center" width="100%" class="background-color-lighterlighterlightergrey" framebox="false" height="96p" />
+    <prop group="0" frame="frmEstadoPagina" name="MAP_PAGINA_ACTUAL_TITLE" align="center" locked="true" width="70%" title="Paso ##FLD_MAP_PAGINA_ACTUAL## de ##FLD_MAP_TOTAL_PAGINA##" height="96p" class="font5 font-bold no-border color-black" type="TL" visible="1" />
+    <group name="FloatingGroupApoyos" id="9997" disablevisible="MAP_MOSTRAR_FIN=0" width="1080p" height="2220p" class="background-color-black-semitransparent" floating="true" top="0" left="0" />
+    <frame group="9997" name="frmEnviadoCorrectamente" onclick="" align="center" width="100%" height="100%" bgcolor="#85000000" floating="true" left="0" top="0" disablevisible="MAP_MOSTRAR_FIN=0" />
+    <frame group="9997" frame="frmEnviadoCorrectamente" name="frmCamposFin" onclick="" width="80%" height="-2" elevation="20" class="no-border background-color-white border-corner-radius10" align="center|center" />
+    <prop group="9997" frame="frmCamposFin" name="MAP_TITULO_FIN" locked="true" tmargin="75p" labelwidth="0" type="T" align="center|center" height="72p" visible="1" width="92%" class="font6 font-bold color-black no-border" />
+    <prop group="9997" frame="frmCamposFin" name="MAP_IMG_MSG_FIN" disablevisible="MAP_IMG_MSG_FIN=''" bmargin="75p" visible="1" type="IMG" class="no-labelwidth no-margin" tmargin="35p" height="120p" keep-aspect-ratio="true" />
+    <prop group="9997" name="MAP_MOSTRAR_FIN" type="N" visible="0" size="30" />
+    <group name="Drawer" system="1" id="99" drawer-orientation="right" width="756p" height="100%" />
+    <frame group="99" system="1" name="barraLateral" class="drawer_frame" bgcolor="#FFFFFF" width="100%" scroll="true" border="false" forecolor="#000000" framebox="true" height="100%" align="top|left" />
+    <frame group="99" frame="barraLateral" name="frmHeader" width="100%" height="144p" bgcolor="#EAF1E6" />
+    <prop group="99" frame="frmHeader" name="MAP_TITULO_DRAWER" type="TL" title="Índice" lpadding="8%" class="font5 no-border font-bold" width="85%" height="100%" align="left|center" />
+    <prop group="99" frame="frmHeader" name="MAP_BT_CERRAR_DRAWER" onclick="ui.hideGroup(99);" type="B" newline="false" visible="1" img="close_button_black.png" class="no-labelwidth" tmargin="30p" width="10%" height="104p" keep-aspect-ratio="true" />
+    <prop group="99" frame="barraLateral" name="MAP_PASO_1" disableedit="MAP_PASO_1_SAVE=0" onclick="FormularioGenerico.irPagina(1);" title="Paso 1" label-wrap="true" tmargin="40p" bmargin="40p" width="95%" lpadding="8%" align="left|center" type="B" class="font5 no-label-border font-regular no-border background-color-white color-grey-disabled color-black" visible="1" />
+    <prop group="99" frame="barraLateral" name="MAP_PASO_1_HR" visible="1" width="87%" lmargin="8%" type="TL" title=" " height="2p" class="background-color-grey no-border" />
+    <prop group="99" frame="barraLateral" name="MAP_PASO_1_SAVE" type="N" visible="0" />
+    <prop group="99" frame="barraLateral" name="MAP_PASO_2" disableedit="MAP_PASO_2_SAVE=0" onclick="FormularioGenerico.irPagina(2);" title="Paso 2" label-wrap="true" tmargin="40p" bmargin="40p" width="95%" lpadding="8%" align="left|center" type="B" class="font5 no-label-border font-regular no-border background-color-white color-grey-disabled color-black" visible="1" />
+    <prop group="99" frame="barraLateral" name="MAP_PASO_2_HR" visible="1" width="87%" lmargin="8%" type="TL" title=" " height="2p" class="background-color-grey no-border" />
+    <prop group="99" frame="barraLateral" name="MAP_PASO_2_SAVE" type="N" visible="0" />
+    <prop group="99" frame="barraLateral" name="MAP_PASO_3" disableedit="MAP_PASO_3_SAVE=0" onclick="FormularioGenerico.irPagina(3);" title="Paso 3" label-wrap="true" tmargin="40p" bmargin="40p" width="95%" lpadding="8%" align="left|center" type="B" class="font5 no-label-border font-regular no-border background-color-white color-grey-disabled color-black" visible="1" />
+    <prop group="99" frame="barraLateral" name="MAP_PASO_3_HR" visible="1" width="87%" lmargin="8%" type="TL" title=" " height="2p" class="background-color-grey no-border" />
+    <prop group="99" frame="barraLateral" name="MAP_PASO_3_SAVE" type="N" visible="0" />
+    <group name="group1" id="1" height="100%" />
+    <frame group="1" name="frmMensajeGenericoBackground1" disablevisible="MAP_MOSTRAR_MENSAJE=0" bgcolor="#ffffff" width="100%" height="-2" align="center|center" />
+    <frame group="1" frame="frmMensajeGenericoBackground1" name="frmMensajeGenerico1" width="92%" height="-2" tmargin="30p" bmargin="30p" border-corner-radius="10" align="left|center" bgcolor="#EAF1E6" />
+    <prop group="1" frame="frmMensajeGenerico1" name="MAP_MENSAJE_ICONO1" visible="1" type="IMG" keep-aspect-ratio="true" lmargin="30p" rmargin="30p" tmargin="30p" bmargin="30p" width="60p" height="60p" />
+    <prop group="1" frame="frmMensajeGenerico1" name="MAP_MENSAJE_TEXTO1" visible="1" type="THTML" locked="true" newline="false" rmargin="30p" tmargin="30p" bmargin="30p" width="80%" class="font5 no-labelwidth no-border no-text-border background-color-transparent" />
+    <frame group="1" name="frmContenido1" width="100%" height="-1" scroll="true" class="no-border" />
+    <prop group="1" frame="frmContenido1" name="MAP_BUG_SCROLL1" visible="1" type="N" labelwidth="0" width="0" height="0" locked="true" />
+    <frame group="1" frame="frmContenido1" name="frame1" scroll="false" width="100%" height="-2" class="no-border" align="top|center" />
+    <prop group="1" frame="frame1" name="MAP_IDPAGINA" system="1" visible="0" type="N" mapcol-values="1,2,3" />
+    <prop group="1" frame="frame1" name="MAP_PAGINA" system="1" visible="0" type="N" />
+    <prop group="1" frame="frame1" name="MAP_BANDERA" system="1" visible="0" type="N" />
+    <prop group="1" frame="frame1" name="MAP_IDESCENARIO" system="1" visible="0" type="N" />
+    <prop group="1" frame="frame1" name="MAP_FINALIZADO" system="1" visible="0" type="N" />
+    <prop group="1" frame="frame1" name="MAP_TODO_REVISADO" system="1" visible="0" type="N" />
+    <prop group="1" frame="frame1" name="MAP_TODOS_PROPGROUP" system="1" visible="0" type="N" mapcol-values="MAP_PROPGROUP1,MAP_PROPGROUP2,MAP_PROPGROUP3" />
+    <prop group="1" frame="frame1" name="MAP_PROPGROUP1" system="1" title=" " visible="0" type="T" />
+    <prop group="1" frame="frame1" name="MAP_ITEMS" system="1" title=" " type="T" visible="0" />
+    <prop group="1" frame="frame1" name="MAP_EXPEDIENTE" system="1" title=" " type="N" visible="0" />
+    <prop group="1" frame="frame1" name="MAP_VERCAMERA" system="1" type="N" visible="0" />
+    <prop group="1" frame="frame1" name="MAP_ESTADO" system="1" type="T" visible="0" />
+    <prop group="1" frame="frame1" name="MAP_ETIQUETA1" title="1 - CONTROL TOPOGRÁFICO" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <prop group="1" frame="frame1" tmargin="40p" name="MAP_ETIQUETA2" title="COMPROBACIÓN DE DIMENSIONES" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <prop group="1" frame="frame1" tmargin="30p" name="MAP_RESPUESTA_BIT1_TL" title="Estado" type="THTML" locked="true" class="font5 no-label-border font-bold no-border color-black no-labelwidth form_title_2" visible="1" />
+    <prop group="1" frame="frame1" name="MAP_RESPUESTA_BIT1" type="N" title="Estado" visible="0" system="1" mandatory="true" />
+    <frame group="1" frame="frame1" name="frmRESPUESTA1" width="100%" height="-2" align="center|center" />
+    <prop group="1" frame="frmRESPUESTA1" name="MAP_RESPUESTA1" title="APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" bit="0" linkedto="MAP_RESPUESTA_BIT1" radio-group="1" disableedit="MAP_FINALIZADO=1" />
+    <prop group="1" frame="frmRESPUESTA1" name="MAP_RESPUESTA2" title="NO APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="1" linkedto="MAP_RESPUESTA_BIT1" radio-group="1" disableedit="MAP_FINALIZADO=1" />
+    <prop group="1" frame="frmRESPUESTA1" name="MAP_RESPUESTA3" title="NO APLICA" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="2" linkedto="MAP_RESPUESTA_BIT1" radio-group="1" disableedit="MAP_FINALIZADO=1" />
+    <prop group="1" frame="frame1" tmargin="40p" name="MAP_ETIQUETA4" title="COMPROBACIÓN DE COTA" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <prop group="1" frame="frame1" tmargin="30p" name="MAP_RESPUESTA_BIT2_TL" title="Estado" type="THTML" locked="true" class="font5 no-label-border font-bold no-border color-black no-labelwidth form_title_2" visible="1" />
+    <prop group="1" frame="frame1" name="MAP_RESPUESTA_BIT2" type="N" title="Estado" visible="0" system="1" mandatory="true" />
+    <frame group="1" frame="frame1" name="frmRESPUESTA4" width="100%" height="-2" align="center|center" />
+    <prop group="1" frame="frmRESPUESTA4" name="MAP_RESPUESTA4" title="APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" bit="0" linkedto="MAP_RESPUESTA_BIT2" radio-group="2" disableedit="MAP_FINALIZADO=1" />
+    <prop group="1" frame="frmRESPUESTA4" name="MAP_RESPUESTA5" title="NO APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="1" linkedto="MAP_RESPUESTA_BIT2" radio-group="2" disableedit="MAP_FINALIZADO=1" />
+    <prop group="1" frame="frmRESPUESTA4" name="MAP_RESPUESTA6" title="NO APLICA" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="2" linkedto="MAP_RESPUESTA_BIT2" radio-group="2" disableedit="MAP_FINALIZADO=1" />
+    <prop group="1" frame="frmContenido1" name="MAP_ESPACIO_BOTONERA1" disablevisible="MAP_VER_ACCION1=0 AND MAP_VER_ACCION2=0" visible="1" type="TL" title=" " width="0" height="164p" class="no-border" />
+    <prop group="1" name="MAP_PROPGROUP2" system="1" title=" " visible="0" type="T" />
+    <prop group="1" name="MAP_PROPGROUP3" system="1" title=" " visible="0" type="T" />
+    <group name="group2" id="2" height="100%" />
+    <frame group="2" name="frmMensajeGenericoBackground2" disablevisible="MAP_MOSTRAR_MENSAJE=0" bgcolor="#ffffff" width="100%" height="-2" align="center|center" />
+    <frame group="2" frame="frmMensajeGenericoBackground2" name="frmMensajeGenerico2" width="92%" height="-2" tmargin="30p" bmargin="30p" border-corner-radius="10" align="left|center" bgcolor="#EAF1E6" />
+    <prop group="2" frame="frmMensajeGenerico2" name="MAP_MENSAJE_ICONO2" visible="1" type="IMG" keep-aspect-ratio="true" lmargin="30p" rmargin="30p" tmargin="30p" bmargin="30p" width="60p" height="60p" />
+    <prop group="2" frame="frmMensajeGenerico2" name="MAP_MENSAJE_TEXTO2" visible="1" type="THTML" locked="true" newline="false" rmargin="30p" tmargin="30p" bmargin="30p" width="80%" class="font5 no-labelwidth no-border no-text-border background-color-transparent" />
+    <frame group="2" name="frmContenido2" width="100%" height="-1" scroll="true" class="no-border" />
+    <prop group="2" frame="frmContenido2" name="MAP_BUG_SCROLL2" visible="1" type="N" labelwidth="0" width="0" height="0" locked="true" />
+    <frame group="2" frame="frmContenido2" name="frame2" scroll="false" width="100%" height="-2" class="no-border" align="top|center" />
+    <prop group="2" frame="frame2" name="MAP_ETIQUETA6" title="2 - CONTROL DE EJECUCIÓN" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <prop group="2" frame="frame2" tmargin="40p" name="MAP_ETIQUETA7" title="ESCARIFICACIÓN FONDO DE EXCAVACIÓN" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <prop group="2" frame="frame2" tmargin="30p" name="MAP_RESPUESTA_BIT3_TL" title="Estado" type="THTML" locked="true" class="font5 no-label-border font-bold no-border color-black no-labelwidth form_title_2" visible="1" />
+    <prop group="2" frame="frame2" name="MAP_RESPUESTA_BIT3" type="N" title="Estado" visible="0" system="1" mandatory="true" />
+    <frame group="2" frame="frame2" name="frmRESPUESTA7" width="100%" height="-2" align="center|center" />
+    <prop group="2" frame="frmRESPUESTA7" name="MAP_RESPUESTA7" title="APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" bit="0" linkedto="MAP_RESPUESTA_BIT3" radio-group="3" disableedit="MAP_FINALIZADO=1" />
+    <prop group="2" frame="frmRESPUESTA7" name="MAP_RESPUESTA8" title="NO APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="1" linkedto="MAP_RESPUESTA_BIT3" radio-group="3" disableedit="MAP_FINALIZADO=1" />
+    <prop group="2" frame="frmRESPUESTA7" name="MAP_RESPUESTA9" title="NO APLICA" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="2" linkedto="MAP_RESPUESTA_BIT3" radio-group="3" disableedit="MAP_FINALIZADO=1" />
+    <prop group="2" frame="frame2" tmargin="40p" name="MAP_ETIQUETA9" title="COMPACTACIÓN DE FONDO DE EXCAVACIÓN" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <prop group="2" frame="frame2" tmargin="30p" name="MAP_RESPUESTA_BIT4_TL" title="Estado" type="THTML" locked="true" class="font5 no-label-border font-bold no-border color-black no-labelwidth form_title_2" visible="1" />
+    <prop group="2" frame="frame2" name="MAP_RESPUESTA_BIT4" type="N" title="Estado" visible="0" system="1" mandatory="true" />
+    <frame group="2" frame="frame2" name="frmRESPUESTA10" width="100%" height="-2" align="center|center" />
+    <prop group="2" frame="frmRESPUESTA10" name="MAP_RESPUESTA10" title="APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" bit="0" linkedto="MAP_RESPUESTA_BIT4" radio-group="4" disableedit="MAP_FINALIZADO=1" />
+    <prop group="2" frame="frmRESPUESTA10" name="MAP_RESPUESTA11" title="NO APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="1" linkedto="MAP_RESPUESTA_BIT4" radio-group="4" disableedit="MAP_FINALIZADO=1" />
+    <prop group="2" frame="frmRESPUESTA10" name="MAP_RESPUESTA12" title="NO APLICA" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="2" linkedto="MAP_RESPUESTA_BIT4" radio-group="4" disableedit="MAP_FINALIZADO=1" />
+    <prop group="2" frame="frmContenido2" name="MAP_ESPACIO_BOTONERA2" disablevisible="MAP_VER_ACCION1=0 AND MAP_VER_ACCION2=0" visible="1" type="TL" title=" " width="0" height="164p" class="no-border" />
+    <group name="group3" id="3" height="100%" />
+    <frame group="3" name="frmMensajeGenericoBackground3" disablevisible="MAP_MOSTRAR_MENSAJE=0" bgcolor="#ffffff" width="100%" height="-2" align="center|center" />
+    <frame group="3" frame="frmMensajeGenericoBackground3" name="frmMensajeGenerico3" width="92%" height="-2" tmargin="30p" bmargin="30p" border-corner-radius="10" align="left|center" bgcolor="#EAF1E6" />
+    <prop group="3" frame="frmMensajeGenerico3" name="MAP_MENSAJE_ICONO3" visible="1" type="IMG" keep-aspect-ratio="true" lmargin="30p" rmargin="30p" tmargin="30p" bmargin="30p" width="60p" height="60p" />
+    <prop group="3" frame="frmMensajeGenerico3" name="MAP_MENSAJE_TEXTO3" visible="1" type="THTML" locked="true" newline="false" rmargin="30p" tmargin="30p" bmargin="30p" width="80%" class="font5 no-labelwidth no-border no-text-border background-color-transparent" />
+    <frame group="3" name="frmContenido3" width="100%" height="-1" scroll="true" class="no-border" />
+    <prop group="3" frame="frmContenido3" name="MAP_BUG_SCROLL3" visible="1" type="N" labelwidth="0" width="0" height="0" locked="true" />
+    <frame group="3" frame="frmContenido3" name="frame3" scroll="false" width="100%" height="-2" class="no-border" align="top|center" />
+    <prop group="3" frame="frame3" name="MAP_ETIQUETA11" title="3 - CONTROL DE COMPACTACIÓN" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA13" tmargin="40p" bmargin="0p" align="left|center" height="-2" class="frameCampoGeneralFormulario background-color-disabled-lightgrey color-grey-disabled" width="92%" />
+    <prop group="3" frame="frmRESPUESTA13" name="MAP_RESPUESTA13_TL" type="THTML" locked="true" class="font5 no-label-border font-regular no-border no-text-border color-black no-labelwidth labelSelectorFormulario" width="95%" visible="1" lpadding="10p" title="Informe laboratorio (Nº)" />
+    <prop group="3" frame="frmRESPUESTA13" name="MAP_RESPUESTA13" title="" mandatory="true" type="TN" class="textoSelectorFormulario background-color-disabled-lightgrey color-grey-disabled" height="100p" lmargin="20p" lpadding="10p" fixed-text="true" width="95%" align="left|center" visible="1" defaulttext="Introducir número" tooltip="Introducir número" disableedit="MAP_FINALIZADO=1" ontextchanged="FormularioGenerico.OnTextoCambiado(e);" />
+    <prop group="3" frame="frame3" tmargin="40p" name="MAP_ETIQUETA12" title="PROCTOR MODIFICADO" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="30p" name="MAP_SUBTITLE1" type="THTML" class="font5 no-label-border font-regular no-border color-black no-labelwidth form_subtitle_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="30p" name="MAP_RESPUESTA_BIT5_TL" title="Estado" type="THTML" locked="true" class="font5 no-label-border font-bold no-border color-black no-labelwidth form_title_2" visible="1" />
+    <prop group="3" frame="frame3" name="MAP_RESPUESTA_BIT5" type="N" title="Estado" visible="0" system="1" mandatory="true" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA14" width="100%" height="-2" align="center|center" />
+    <prop group="3" frame="frmRESPUESTA14" name="MAP_RESPUESTA14" title="APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" bit="0" linkedto="MAP_RESPUESTA_BIT5" radio-group="5" disableedit="MAP_FINALIZADO=1" />
+    <prop group="3" frame="frmRESPUESTA14" name="MAP_RESPUESTA15" title="NO APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="1" linkedto="MAP_RESPUESTA_BIT5" radio-group="5" disableedit="MAP_FINALIZADO=1" />
+    <prop group="3" frame="frmRESPUESTA14" name="MAP_RESPUESTA16" title="NO APLICA" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="2" linkedto="MAP_RESPUESTA_BIT5" radio-group="5" disableedit="MAP_FINALIZADO=1" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA17" tmargin="30p" bmargin="0p" align="left|center" height="-2" class="frameCampoGeneralFormulario background-color-disabled-lightgrey color-grey-disabled" width="92%" />
+    <prop group="3" frame="frmRESPUESTA17" name="MAP_RESPUESTA17_TL" type="THTML" locked="true" class="font5 no-label-border font-regular no-border no-text-border color-black no-labelwidth labelSelectorFormulario" width="95%" visible="1" lpadding="10p" title="Nº ensayos" />
+    <prop group="3" frame="frmRESPUESTA17" name="MAP_RESPUESTA17" title="" mandatory="true" type="TN" class="textoSelectorFormulario background-color-disabled-lightgrey color-grey-disabled" height="100p" lmargin="20p" lpadding="10p" fixed-text="true" width="95%" align="left|center" visible="1" defaulttext="Introducir número" tooltip="Introducir número" disableedit="MAP_FINALIZADO=1" ontextchanged="FormularioGenerico.OnTextoCambiado(e);" />
+    <prop group="3" frame="frame3" tmargin="40p" name="MAP_ETIQUETA14" title="PROCTOR NORMAL" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="30p" name="MAP_SUBTITLE2" type="THTML" class="font5 no-label-border font-regular no-border color-black no-labelwidth form_subtitle_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="30p" name="MAP_RESPUESTA_BIT6_TL" title="Estado" type="THTML" locked="true" class="font5 no-label-border font-bold no-border color-black no-labelwidth form_title_2" visible="1" />
+    <prop group="3" frame="frame3" name="MAP_RESPUESTA_BIT6" type="N" title="Estado" visible="0" system="1" mandatory="true" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA18" width="100%" height="-2" align="center|center" />
+    <prop group="3" frame="frmRESPUESTA18" name="MAP_RESPUESTA18" title="APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" bit="0" linkedto="MAP_RESPUESTA_BIT6" radio-group="6" disableedit="MAP_FINALIZADO=1" />
+    <prop group="3" frame="frmRESPUESTA18" name="MAP_RESPUESTA19" title="NO APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="1" linkedto="MAP_RESPUESTA_BIT6" radio-group="6" disableedit="MAP_FINALIZADO=1" />
+    <prop group="3" frame="frmRESPUESTA18" name="MAP_RESPUESTA20" title="NO APLICA" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="2" linkedto="MAP_RESPUESTA_BIT6" radio-group="6" disableedit="MAP_FINALIZADO=1" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA21" tmargin="30p" bmargin="0p" align="left|center" height="-2" class="frameCampoGeneralFormulario background-color-disabled-lightgrey color-grey-disabled" width="92%" />
+    <prop group="3" frame="frmRESPUESTA21" name="MAP_RESPUESTA21_TL" type="THTML" locked="true" class="font5 no-label-border font-regular no-border no-text-border color-black no-labelwidth labelSelectorFormulario" width="95%" visible="1" lpadding="10p" title="Nº ensayos" />
+    <prop group="3" frame="frmRESPUESTA21" name="MAP_RESPUESTA21" title="" mandatory="true" type="TN" class="textoSelectorFormulario background-color-disabled-lightgrey color-grey-disabled" height="100p" lmargin="20p" lpadding="10p" fixed-text="true" width="95%" align="left|center" visible="1" defaulttext="Introducir número" tooltip="Introducir número" disableedit="MAP_FINALIZADO=1" ontextchanged="FormularioGenerico.OnTextoCambiado(e);" />
+    <prop group="3" frame="frame3" tmargin="40p" name="MAP_ETIQUETA16" title="DENSIDAD &quot;IN SITU&quot;" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="30p" name="MAP_SUBTITLE3" type="THTML" class="font5 no-label-border font-regular no-border color-black no-labelwidth form_subtitle_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="30p" name="MAP_RESPUESTA_BIT7_TL" title="Estado" type="THTML" locked="true" class="font5 no-label-border font-bold no-border color-black no-labelwidth form_title_2" visible="1" />
+    <prop group="3" frame="frame3" name="MAP_RESPUESTA_BIT7" type="N" title="Estado" visible="0" system="1" mandatory="true" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA22" width="100%" height="-2" align="center|center" />
+    <prop group="3" frame="frmRESPUESTA22" name="MAP_RESPUESTA22" title="APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" bit="0" linkedto="MAP_RESPUESTA_BIT7" radio-group="7" disableedit="MAP_FINALIZADO=1" />
+    <prop group="3" frame="frmRESPUESTA22" name="MAP_RESPUESTA23" title="NO APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="1" linkedto="MAP_RESPUESTA_BIT7" radio-group="7" disableedit="MAP_FINALIZADO=1" />
+    <prop group="3" frame="frmRESPUESTA22" name="MAP_RESPUESTA24" title="NO APLICA" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="2" linkedto="MAP_RESPUESTA_BIT7" radio-group="7" disableedit="MAP_FINALIZADO=1" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA25" tmargin="30p" bmargin="0p" align="left|center" height="-2" class="frameCampoGeneralFormulario background-color-disabled-lightgrey color-grey-disabled" width="92%" />
+    <prop group="3" frame="frmRESPUESTA25" name="MAP_RESPUESTA25_TL" type="THTML" locked="true" class="font5 no-label-border font-regular no-border no-text-border color-black no-labelwidth labelSelectorFormulario" width="95%" visible="1" lpadding="10p" title="Nº ensayos" />
+    <prop group="3" frame="frmRESPUESTA25" name="MAP_RESPUESTA25" title="" mandatory="true" type="TN" class="textoSelectorFormulario background-color-disabled-lightgrey color-grey-disabled" height="100p" lmargin="20p" lpadding="10p" fixed-text="true" width="95%" align="left|center" visible="1" defaulttext="Introducir número" tooltip="Introducir número" disableedit="MAP_FINALIZADO=1" ontextchanged="FormularioGenerico.OnTextoCambiado(e);" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA26" tmargin="30p" bmargin="0p" align="left|center" height="-2" class="frameCampoGeneralFormulario background-color-disabled-lightgrey color-grey-disabled" width="92%" />
+    <prop group="3" frame="frmRESPUESTA26" name="MAP_RESPUESTA26_TL" type="THTML" locked="true" class="font5 no-label-border font-regular no-border no-text-border color-black no-labelwidth labelSelectorFormulario" width="95%" visible="1" lpadding="10p" title="Valor más desfavorable (%)" />
+    <prop group="3" frame="frmRESPUESTA26" name="MAP_RESPUESTA26" title="" mandatory="true" type="N2" class="textoSelectorFormulario background-color-disabled-lightgrey color-grey-disabled" height="100p" lmargin="20p" lpadding="10p" fixed-text="true" width="95%" align="left|center" visible="1" defaulttext="Introducir número" tooltip="Introducir número" disableedit="MAP_FINALIZADO=1" ontextchanged="FormularioGenerico.OnTextoCambiado(e);" />
+    <prop group="3" frame="frame3" tmargin="40p" name="MAP_SUBTITLE4" type="THTML" class="font5 no-label-border font-regular no-border color-black no-labelwidth form_subtitle_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="40p" name="MAP_ETIQUETA18" title="CARGA CON PLACA" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="30p" name="MAP_SUBTITLE5" type="THTML" class="font5 no-label-border font-regular no-border color-black no-labelwidth form_subtitle_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="30p" name="MAP_RESPUESTA_BIT8_TL" title="Estado" type="THTML" locked="true" class="font5 no-label-border font-bold no-border color-black no-labelwidth form_title_2" visible="1" />
+    <prop group="3" frame="frame3" name="MAP_RESPUESTA_BIT8" type="N" title="Estado" visible="0" system="1" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA27" width="100%" height="-2" align="center|center" />
+    <prop group="3" frame="frmRESPUESTA27" name="MAP_RESPUESTA27" title="APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" bit="0" linkedto="MAP_RESPUESTA_BIT8" radio-group="8" disableedit="MAP_FINALIZADO=1" />
+    <prop group="3" frame="frmRESPUESTA27" name="MAP_RESPUESTA28" title="NO APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="1" linkedto="MAP_RESPUESTA_BIT8" radio-group="8" disableedit="MAP_FINALIZADO=1" />
+    <prop group="3" frame="frmRESPUESTA27" name="MAP_RESPUESTA29" title="NO APLICA" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="2" linkedto="MAP_RESPUESTA_BIT8" radio-group="8" disableedit="MAP_FINALIZADO=1" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA30" tmargin="30p" bmargin="0p" align="left|center" height="-2" class="frameCampoGeneralFormulario background-color-disabled-lightgrey color-grey-disabled" width="92%" />
+    <prop group="3" frame="frmRESPUESTA30" name="MAP_RESPUESTA30_TL" type="THTML" locked="true" class="font5 no-label-border font-regular no-border no-text-border color-black no-labelwidth labelSelectorFormulario" width="95%" visible="1" lpadding="10p" title="Nº ensayos" />
+    <prop group="3" frame="frmRESPUESTA30" name="MAP_RESPUESTA30" title="" type="TN" class="textoSelectorFormulario background-color-disabled-lightgrey color-grey-disabled" height="100p" lmargin="20p" lpadding="10p" fixed-text="true" width="95%" align="left|center" visible="1" defaulttext="Introducir número" tooltip="Introducir número" disableedit="MAP_FINALIZADO=1" ontextchanged="FormularioGenerico.OnTextoCambiado(e);" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA31" tmargin="30p" bmargin="0p" align="left|center" height="-2" class="frameCampoGeneralFormulario background-color-disabled-lightgrey color-grey-disabled" width="92%" />
+    <prop group="3" frame="frmRESPUESTA31" name="MAP_RESPUESTA31_TL" type="THTML" locked="true" class="font5 no-label-border font-regular no-border no-text-border color-black no-labelwidth labelSelectorFormulario" width="95%" visible="1" lpadding="10p" title="Valor más desfavorable (Mpa)" />
+    <prop group="3" frame="frmRESPUESTA31" name="MAP_RESPUESTA31" title="" type="N1" class="textoSelectorFormulario background-color-disabled-lightgrey color-grey-disabled" height="100p" lmargin="20p" lpadding="10p" fixed-text="true" width="95%" align="left|center" visible="1" defaulttext="Introducir número" tooltip="Introducir número" disableedit="MAP_FINALIZADO=1" ontextchanged="FormularioGenerico.OnTextoCambiado(e);" />
+    <prop group="3" frame="frame3" tmargin="40p" name="MAP_ETIQUETA20" title="HUELLA EN TERRENOS" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="30p" name="MAP_SUBTITLE6" type="THTML" class="font5 no-label-border font-regular no-border color-black no-labelwidth form_subtitle_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="30p" name="MAP_RESPUESTA_BIT9_TL" title="Estado" type="THTML" locked="true" class="font5 no-label-border font-bold no-border color-black no-labelwidth form_title_2" visible="1" />
+    <prop group="3" frame="frame3" name="MAP_RESPUESTA_BIT9" type="N" title="Estado" visible="0" system="1" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA32" width="100%" height="-2" align="center|center" />
+    <prop group="3" frame="frmRESPUESTA32" name="MAP_RESPUESTA32" title="APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" bit="0" linkedto="MAP_RESPUESTA_BIT9" radio-group="9" disableedit="MAP_FINALIZADO=1" />
+    <prop group="3" frame="frmRESPUESTA32" name="MAP_RESPUESTA33" title="NO APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="1" linkedto="MAP_RESPUESTA_BIT9" radio-group="9" disableedit="MAP_FINALIZADO=1" />
+    <prop group="3" frame="frmRESPUESTA32" name="MAP_RESPUESTA34" title="NO APLICA" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="2" linkedto="MAP_RESPUESTA_BIT9" radio-group="9" disableedit="MAP_FINALIZADO=1" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA35" tmargin="30p" bmargin="0p" align="left|center" height="-2" class="frameCampoGeneralFormulario background-color-disabled-lightgrey color-grey-disabled" width="92%" />
+    <prop group="3" frame="frmRESPUESTA35" name="MAP_RESPUESTA35_TL" type="THTML" locked="true" class="font5 no-label-border font-regular no-border no-text-border color-black no-labelwidth labelSelectorFormulario" width="95%" visible="1" lpadding="10p" title="Nº ensayos" />
+    <prop group="3" frame="frmRESPUESTA35" name="MAP_RESPUESTA35" title="" type="TN" class="textoSelectorFormulario background-color-disabled-lightgrey color-grey-disabled" height="100p" lmargin="20p" lpadding="10p" fixed-text="true" width="95%" align="left|center" visible="1" defaulttext="Introducir número" tooltip="Introducir número" disableedit="MAP_FINALIZADO=1" ontextchanged="FormularioGenerico.OnTextoCambiado(e);" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA36" tmargin="30p" bmargin="0p" align="left|center" height="-2" class="frameCampoGeneralFormulario background-color-disabled-lightgrey color-grey-disabled" width="92%" />
+    <prop group="3" frame="frmRESPUESTA36" name="MAP_RESPUESTA36_TL" type="THTML" locked="true" class="font5 no-label-border font-regular no-border no-text-border color-black no-labelwidth labelSelectorFormulario" width="95%" visible="1" lpadding="10p" title="Valor más desfavorable (mm)" />
+    <prop group="3" frame="frmRESPUESTA36" name="MAP_RESPUESTA36" title="" type="N1" class="textoSelectorFormulario background-color-disabled-lightgrey color-grey-disabled" height="100p" lmargin="20p" lpadding="10p" fixed-text="true" width="95%" align="left|center" visible="1" defaulttext="Introducir número" tooltip="Introducir número" disableedit="MAP_FINALIZADO=1" ontextchanged="FormularioGenerico.OnTextoCambiado(e);" />
+    <prop group="3" frame="frame3" tmargin="40p" name="MAP_ETIQUETA22" title="HUMEDAD NATURAL" type="TL" class="font5 no-label-border font-bold no-border color-black form_title_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="30p" name="MAP_SUBTITLE7" type="THTML" class="font5 no-label-border font-regular no-border color-black no-labelwidth form_subtitle_1" visible="1" />
+    <prop group="3" frame="frame3" tmargin="30p" name="MAP_RESPUESTA_BIT10_TL" title="Estado" type="THTML" locked="true" class="font5 no-label-border font-bold no-border color-black no-labelwidth form_title_2" visible="1" />
+    <prop group="3" frame="frame3" name="MAP_RESPUESTA_BIT10" type="N" title="Estado" visible="0" system="1" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA37" width="100%" height="-2" align="center|center" />
+    <prop group="3" frame="frmRESPUESTA37" name="MAP_RESPUESTA37" title="APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" bit="0" linkedto="MAP_RESPUESTA_BIT10" radio-group="10" disableedit="MAP_FINALIZADO=1" />
+    <prop group="3" frame="frmRESPUESTA37" name="MAP_RESPUESTA38" title="NO APTO" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="1" linkedto="MAP_RESPUESTA_BIT10" radio-group="10" disableedit="MAP_FINALIZADO=1" />
+    <prop group="3" frame="frmRESPUESTA37" name="MAP_RESPUESTA39" title="NO APLICA" type="NC" class="font5 no-label-border font-regular no-border radio-button form_nc_yes form_grid_3" visible="1" newline="false" bit="2" linkedto="MAP_RESPUESTA_BIT10" radio-group="10" disableedit="MAP_FINALIZADO=1" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA40" tmargin="30p" bmargin="0p" align="left|center" height="-2" class="frameCampoGeneralFormulario background-color-disabled-lightgrey color-grey-disabled" width="92%" />
+    <prop group="3" frame="frmRESPUESTA40" name="MAP_RESPUESTA40_TL" type="THTML" locked="true" class="font5 no-label-border font-regular no-border no-text-border color-black no-labelwidth labelSelectorFormulario" width="95%" visible="1" lpadding="10p" title="Nº ensayos" />
+    <prop group="3" frame="frmRESPUESTA40" name="MAP_RESPUESTA40" title="" type="TN" class="textoSelectorFormulario background-color-disabled-lightgrey color-grey-disabled" height="100p" lmargin="20p" lpadding="10p" fixed-text="true" width="95%" align="left|center" visible="1" defaulttext="Introducir número" tooltip="Introducir número" disableedit="MAP_FINALIZADO=1" ontextchanged="FormularioGenerico.OnTextoCambiado(e);" />
+    <frame group="3" frame="frame3" name="frmRESPUESTA41" tmargin="30p" bmargin="0p" align="left|center" height="-2" class="frameCampoGeneralFormulario background-color-disabled-lightgrey color-grey-disabled" width="92%" />
+    <prop group="3" frame="frmRESPUESTA41" name="MAP_RESPUESTA41_TL" type="THTML" locked="true" class="font5 no-label-border font-regular no-border no-text-border color-black no-labelwidth labelSelectorFormulario" width="95%" visible="1" lpadding="10p" title="Valor más desfavorable (%)" />
+    <prop group="3" frame="frmRESPUESTA41" name="MAP_RESPUESTA41" title="" type="N2" class="textoSelectorFormulario background-color-disabled-lightgrey color-grey-disabled" height="100p" lmargin="20p" lpadding="10p" fixed-text="true" width="95%" align="left|center" visible="1" defaulttext="Introducir número" tooltip="Introducir número" disableedit="MAP_FINALIZADO=1" ontextchanged="FormularioGenerico.OnTextoCambiado(e);" />
+    <prop group="3" frame="frmContenido3" name="MAP_ESPACIO_BOTONERA3" disablevisible="MAP_VER_ACCION1=0 AND MAP_VER_ACCION2=0" visible="1" type="TL" title=" " width="0" height="164p" class="no-border" />
+    <group name="invisibles" id="9998" />
+    <prop group="9998" name="MAP_NUMEROORDEN" type="T" visible="0" size="30" />
+    <prop group="9998" name="MAP_PAGINA_ACTUAL" type="N" visible="0" size="30" />
+    <prop group="9998" name="MAP_TOTAL_PAGINA" type="N" visible="0" size="30" />
+    <prop group="9998" name="MAP_VER_VOLVER" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_HAB_VOLVER" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_VER_SALIR" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_HAB_SALIR" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_VER_ANTERIOR" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_HAB_ANTERIOR" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_VER_SIGUIENTE" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_HAB_SIGUIENTE" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_VER_GUARDAR" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_HAB_GUARDAR" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_VER_ACCION1" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_HAB_ACCION1" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_VER_ACCION2" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_HAB_ACCION2" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_MOSTRAR_MENSAJE" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_ALTO_TOP" system="1" visible="0" type="N" />
+    <prop group="9998" name="MAP_ALTO_TOP_MENSAJE" system="1" visible="0" type="N" />
+    <group name="bottom" id="9999" min-height="164p" fixed="true" below-drawer="true" orientation="bottom" width="100%" />
+    <frame group="9999" name="frmbotomBarFM" align="center|center" class="background-color-white" width="100%" height="-2" />
+    <prop group="9999" frame="frmbotomBarFM" name="MAP_BT_SALIR" tmargin="10p" bmargin="10p" disablevisible="MAP_VER_SALIR=0" disableedit="MAP_HAB_SALIR=0" method="executenode(onback)" type="B" visible="1" width="43%" height="124p" border-corner-radius="60" class="font-regular font5 background-color-white color-green color-grey-disabled background-color-disabled-lightgrey" title="Salir" />
+    <prop group="9999" frame="frmbotomBarFM" name="MAP_BT_ANTERIOR" tmargin="10p" bmargin="10p" disablevisible="MAP_VER_ANTERIOR=0" disableedit="MAP_HAB_ANTERIOR=0" onclick="FormularioGenerico.PasoAnterior();" type="B" visible="1" width="43%" height="124p" newline="false" lmargin="2%" border-corner-radius="60" class="font-regular font5 background-color-white color-green color-grey-disabled background-color-disabled-lightgrey" title="Volver" />
+    <prop group="9999" frame="frmbotomBarFM" name="MAP_BT_SIGUIENTE" tmargin="10p" bmargin="10p" disablevisible="MAP_VER_SIGUIENTE=0" disableedit="MAP_TODO_REVISADO=0 OR MAP_HAB_SIGUIENTE=0" onclick="FormularioGenerico.PasoSiguiente();" newline="false" type="B" visible="1" width="43%" height="124p" lmargin="2%" border-corner-radius="60" class="font-regular font5 background-color-green color-white color-grey-disabled background-color-disabled-lightgrey" title="Siguiente" />
+    <prop group="9999" frame="frmbotomBarFM" name="MAP_BT_GUARDAR" tmargin="10p" bmargin="10p" disablevisible="MAP_VER_GUARDAR=0" disableedit="MAP_TODO_REVISADO=0 OR MAP_HAB_GUARDAR=0" onclick="FormularioGenerico.Guardar();" newline="false" type="B" visible="1" width="43%" height="124p" lmargin="2%" border-corner-radius="60" class="font-regular font5 background-color-green color-white color-grey-disabled background-color-disabled-lightgrey" title="Guardar" />
+    <prop group="9999" frame="frmbotomBarFM" name="MAP_BT_ACCION1" tmargin="10p" bmargin="10p" disablevisible="MAP_VER_ACCION1=0" disableedit="MAP_HAB_ACCION1=0" onclick="FormularioGenerico.EjecutarSlot('accion1');" type="B" visible="1" width="43%" height="124p" border-corner-radius="60" class="font-regular font5 background-color-green color-white color-grey-disabled background-color-disabled-lightgrey" title=" " />
+    <prop group="9999" frame="frmbotomBarFM" name="MAP_BT_ACCION2" tmargin="10p" bmargin="10p" disablevisible="MAP_VER_ACCION2=0" disableedit="MAP_HAB_ACCION2=0" onclick="FormularioGenerico.EjecutarSlot('accion2');" newline="false" lmargin="2%" type="B" visible="1" width="43%" height="124p" border-corner-radius="60" class="font-regular font5 background-color-green color-white color-grey-disabled background-color-disabled-lightgrey" title=" " />
+    <create>
+      <action name="setval" field="MAP_TOTAL_PAGINA" value="3" />
+      <action name="setval" field="MAP_ALTO_TOP" value="360" />
+      <action name="setval" field="MAP_ALTO_TOP_MENSAJE" value="520" />
+      <action name="setval" field="MAP_PROPGROUP1" value="MAP_RESPUESTA_BIT1,MAP_RESPUESTA_BIT2" />
+      <action name="setval" field="MAP_PROPGROUP2" value="MAP_RESPUESTA_BIT3,MAP_RESPUESTA_BIT4" />
+      <action name="setval" field="MAP_PROPGROUP3" value="MAP_RESPUESTA13,MAP_RESPUESTA_BIT5,MAP_RESPUESTA17,MAP_RESPUESTA_BIT6,MAP_RESPUESTA21,MAP_RESPUESTA_BIT7,MAP_RESPUESTA25,MAP_RESPUESTA26,MAP_RESPUESTA_BIT8,MAP_RESPUESTA30,MAP_RESPUESTA31,MAP_RESPUESTA_BIT9,MAP_RESPUESTA35,MAP_RESPUESTA36,MAP_RESPUESTA_BIT10,MAP_RESPUESTA40,MAP_RESPUESTA41" />
+      <action name="setval" field="MAP_SUBTITLE1" value="UNE 103501" />
+      <action name="setval" field="MAP_SUBTITLE2" value="UNE 103500" />
+      <action name="setval" field="MAP_SUBTITLE3" value="UNE 103503" />
+      <action name="setval" field="MAP_SUBTITLE4" value="SOLO A PETICIÓN EXPRESA DE DIRECCIÓN DE OBRA SE COMPROBARÁ:" />
+      <action name="setval" field="MAP_SUBTITLE5" value="UNE 103808" />
+      <action name="setval" field="MAP_SUBTITLE6" value="UNE 103407" />
+      <action name="setval" field="MAP_SUBTITLE7" value="UNE EN 1097-5" />
+    </create>
+    <before-edit>
+      <action name="runscript">
+        <script language="javascript">
+				IniciarListenerNFCFake(self);
+
+				self.setVariables("collAnterior", user.getVariables("collActual"));
+				user.setVariables("collActual", self);
+
+				self.MAP_PAGINA_ACTUAL=1;
+				self.MAP_TOTAL_PAGINA=3;
+
+				FormularioGenerico.Inicialice(self);
+			</script>
+      </action>
+    </before-edit>
+    <onchange show-wait-dialog="false" refresh="false">
+      <field name="MAP_RESPUESTA_BIT1">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA_BIT1');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA_BIT2">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA_BIT2');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA_BIT3">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA_BIT3');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA_BIT4">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA_BIT4');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA13">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA13');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA_BIT5">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA_BIT5');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA17">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA17');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA_BIT6">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA_BIT6');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA21">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA21');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA_BIT7">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA_BIT7');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA25">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA25');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA26">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA26');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA_BIT8">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA_BIT8');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA30">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA30');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA31">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA31');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA_BIT9">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA_BIT9');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA35">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA35');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA36">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA36');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA_BIT10">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA_BIT10');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA40">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA40');
+				</script>
+        </action>
+      </field>
+      <field name="MAP_RESPUESTA41">
+        <action name="runscript">
+          <script language="javascript">
+					FormularioGenerico.OnCambioCampo('MAP_RESPUESTA41');
+				</script>
+        </action>
+      </field>
+    </onchange>
+    <onback refresh="false" show-wait-dialog="false">
+      <action name="runscript">
+        <script language="javascript">
+				user.setVariables("collActual", self.getVariables("collAnterior"));
+				OnBack();
+			</script>
+      </action>
+    </onback>
+    <ComprobarDocAfterDelay refresh="false" show-wait-dialog="false">
+      <action name="runscript">
+        <param name="documento" />
+        <param name="propName" />
+        <param name="intentosRestantes" />
+        <param name="segundosIntervalo" />
+        <script language="javascript">
+					FormularioGenerico._comprobarDocAfterDelay(documento,propName,Number(intentosRestantes),Number(segundosIntervalo));
+			</script>
+      </action>
+    </ComprobarDocAfterDelay>
+  </coll>
+</xml>

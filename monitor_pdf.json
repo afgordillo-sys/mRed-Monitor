@@ -277,7 +277,7 @@
 			  	"load-data": "persistent",
 			  	"persistent-data-key-load": "RESPUESTAS",
 			  	"group-by": "ROWID_CABECERA",
-			  	"form": "##GP_MONITORPATH##protocolos/##ROW_COLECCION##.xne",
+			  	"form": "##GP_MONITORPATH##protocolos/##ROW_COLECCION##.xml",
 			  	"persistent-data-key": "PROTOCOLO"
 			  },
 			  {
