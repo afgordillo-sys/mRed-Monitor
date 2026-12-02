@@ -396,7 +396,8 @@
 	<coll name="Protocolo" sql="@persistent:PROTOCOLO" show-header="false" cell-odd-bgcolor="#f5f8f3">
 
 		<frame name="frmProtSeccion" width="100%" height="32p" tmargin="22p" bgcolor="#bdd5b1" disablevisible="TIPO_FILA&lt;&gt;'SECCION'">
-			<prop name="ETIQUETA" type="T" width="96%" height="32p" font-size="11" fontbold="true" lines="1" lmargin="2%" align="center|left" disablevisible="TIPO_FILA&lt;&gt;'SECCION'"/>
+			<prop name="ETIQUETA" type="T" width="70%" height="32p" font-size="11" fontbold="true" lines="1" lmargin="2%" align="center|left" disablevisible="TIPO_FILA&lt;&gt;'SECCION'"/>
+			<prop name="VALOR_TEXTO" type="T" width="26%" height="32p" font-size="11" fontbold="true" lines="1" newline="false" align="center|right" disablevisible="TIPO_FILA&lt;&gt;'SECCION'"/>
 		</frame>
 
 		<frame name="frmProtSubseccion" width="100%" height="28p" tmargin="8p" bgcolor="#e3eadf" disablevisible="TIPO_FILA&lt;&gt;'SUBSECCION'">
