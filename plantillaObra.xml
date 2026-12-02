@@ -377,8 +377,8 @@
 		<prop name="TITULO_ITEM_TL" type="TL" title="&#183; Protocolos" width="96%" height="22p" font-size="12" fontbold="true" lines="1" lmargin="3%" align="center|left"/>
 
 		<!--  Cabecera del protocolo: nombre del formulario  -->
-		<frame name="frmProtTitulo" width="100%" height="28p" tmargin="10p" bgcolor="#bdd5b1">
-			<prop name="PROTOCOLO_TITULO" type="T" width="96%" height="28p" font-size="12" fontbold="true" lines="1" lmargin="2%" align="center|left"/>
+		<frame name="frmProtTitulo" width="100%" height="46p" tmargin="10p" bgcolor="#bdd5b1">
+			<prop name="PROTOCOLO_TITULO" type="T" width="96%" height="46p" font-size="13" fontbold="true" lines="1" lmargin="2%" align="center|left"/>
 		</frame>
 
 		<!--  Filas del protocolo ya decodificadas (build-form-protocol)  -->
@@ -386,7 +386,7 @@
 		<content name="Protocolo" src="Protocolo" filter="ROWID_CABECERA = '##FLD_ROWID_CABECERA##'"/>
 
 		<!--  Salto de página entre ítems  -->
-		<break-page></break-page>
+		<break-page force-draw="true"></break-page>
 
 	</coll>
 
@@ -395,17 +395,17 @@
 	      Cada tipo es un frame que solo se ve si TIPO_FILA coincide.  -->
 	<coll name="Protocolo" sql="@persistent:PROTOCOLO" show-header="false" cell-odd-bgcolor="#f5f8f3">
 
-		<frame name="frmProtSeccion" width="100%" height="24p" tmargin="14p" bgcolor="#bdd5b1" disablevisible="TIPO_FILA&lt;&gt;'SECCION'">
-			<prop name="ETIQUETA" type="T" width="98%" height="24p" font-size="10" fontbold="true" lines="1" lmargin="1%" align="center|left" disablevisible="TIPO_FILA&lt;&gt;'SECCION'"/>
+		<frame name="frmProtSeccion" width="100%" height="32p" tmargin="22p" bgcolor="#bdd5b1" disablevisible="TIPO_FILA&lt;&gt;'SECCION'">
+			<prop name="ETIQUETA" type="T" width="96%" height="32p" font-size="11" fontbold="true" lines="1" lmargin="2%" align="center|left" disablevisible="TIPO_FILA&lt;&gt;'SECCION'"/>
 		</frame>
 
-		<frame name="frmProtSubseccion" width="100%" height="22p" tmargin="6p" bgcolor="#e3eadf" disablevisible="TIPO_FILA&lt;&gt;'SUBSECCION'">
-			<prop name="ETIQUETA" type="T" width="98%" height="22p" font-size="10" fontbold="true" lines="1" lmargin="1%" align="center|left" disablevisible="TIPO_FILA&lt;&gt;'SUBSECCION'"/>
+		<frame name="frmProtSubseccion" width="100%" height="28p" tmargin="8p" bgcolor="#e3eadf" disablevisible="TIPO_FILA&lt;&gt;'SUBSECCION'">
+			<prop name="ETIQUETA" type="T" width="96%" height="28p" font-size="10" fontbold="true" lines="1" lmargin="2%" align="center|left" disablevisible="TIPO_FILA&lt;&gt;'SUBSECCION'"/>
 		</frame>
 
-		<frame name="frmProtCampo" width="100%" disablevisible="TIPO_FILA&lt;&gt;'CAMPO'">
-			<prop name="ETIQUETA" type="T" width="60%" font-size="10" lines="-1" allow-line-breaks="true" lmargin="1%" disablevisible="TIPO_FILA&lt;&gt;'CAMPO'"/>
-			<prop name="VALOR_TEXTO" type="T" width="38%" font-size="10" lines="-1" allow-line-breaks="true" newline="false" disablevisible="TIPO_FILA&lt;&gt;'CAMPO'"/>
+		<frame name="frmProtCampo" width="96%" tmargin="9p" bmargin="9p" lmargin="2%" rmargin="2%" disablevisible="TIPO_FILA&lt;&gt;'CAMPO'">
+			<prop name="ETIQUETA" type="T" width="54%" font-size="10" lines="-1" allow-line-breaks="true" disablevisible="TIPO_FILA&lt;&gt;'CAMPO'"/>
+			<prop name="VALOR_TEXTO" type="T" width="44%" font-size="10" lines="-1" allow-line-breaks="true" newline="false" disablevisible="TIPO_FILA&lt;&gt;'CAMPO'"/>
 		</frame>
 
 	</coll>
