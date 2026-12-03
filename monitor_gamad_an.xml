@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<monitor>
+    <!--
+    ======================================================================================
+    Gamad_AN_Integracion : vigila la integracion de anomalias GAMAD/SAP (WorkerGamad)
+    ======================================================================================
+    Fuente: mred_infolog.adm_mredapi_log (PROCESO = 'GamadService.doPostAnRequest'), un ciclo cada 5 min.
+    Senal de salud = "ultima SESION (COD_SESSION) SIN NINGUN error" (NO "ultimo RESPONSE OK":
+    el request IT_AEDAT falla siempre con 500 aunque el de IT_ERDAT vaya bien).
+
+    UMBRALES (se cambian SOLO en el subselect  "CROSS JOIN (SELECT 30 AS X, 6 AS Y, 120 AS H_MIN) p"
+    dentro del <sql value=...> de mas abajo):
+        X     = 30   minutos sin sesion OK a partir de los cuales se alerta
+        Y     = 6    errores "Respondio con un error%" en la ultima hora a partir de los cuales se alerta
+        H_MIN = 120  minutos entre recordatorios mientras siga en alerta (= 2 h)
+    ALERTA si  minutos_sin_sesion_ok >= X  O  errores_ultima_hora >= Y.
+
+    CONTROL ANTI-SPAM (estado en la tabla auxiliar adm_monitor_estado, fila NOMBRE='GAMAD_AN';
+    DDL en migrations/gamad_an_crear_tabla_estado.sql, NO ejecutado):
+        ALERTA        : hay alerta y no estaba en alerta               -> primer aviso
+        RECORDATORIO  : sigue en alerta y han pasado >= H_MIN desde el ultimo mail
+        RECUPERADO    : ya no hay alerta y estaba en alerta            -> mail de recuperacion
+        (sin fila)    : nada que enviar
+    El estado SOLO se actualiza si el mail se envio bien (after-action sin execute-if-error):
+    si falla el SMTP no se pierde el aviso y se reintenta en el ciclo siguiente.
+
+    CONEXION: se usa la conexion por defecto del monitor, que debe apuntar a la BD MRED
+    (la de mred_infolog.adm_mredapi_log). Si no es la default, anadir connection="NOMBRE" al <checking>.
+
+    DESTINATARIOS: como en monitor_avisos.json, una SELECT sobre adm_monitor_email (PROCESS IN ('ALL','##CHKNAME##')).
+    Para que reciban SOLO este aviso hay que dar de alta filas con PROCESS = 'Gamad_AN_Integracion'
+    (ver migrations/gamad_an_alta_destinatarios.sql, NO ejecutado); los que tengan PROCESS = 'ALL' lo recibiran tambien.
+
+    PLANTILLA: send-mail usa gamad_an_mail.html; ajustar la ruta de path-template a donde se despliegue.
+    Un solo send-mail: el asunto lo calcula la SQL (columna ASUNTO) segun el tipo de aviso.
+    -->
+    <checking name="Gamad_AN_Integracion" cron-expression="0 */5 * * * *" type="groupby" enable="true">
+        <sql value="SELECT t.TIPO, t.ASUNTO, '##GP_ENV##' AS ENTORNO, t.MINUTOS_SIN_SESION_OK, t.ERRORES_ULTIMA_HORA, t.X, t.Y, t.H_MIN,
+                           COALESCE(DATE_FORMAT(t.ULTIMO_OK, '%d/%m/%Y %H:%i'), 'Ninguna sesión OK en las últimas 24 h') AS ULTIMO_CICLO_OK,
+                           COALESCE(DATE_FORMAT(t.ULTIMO_ERROR_FECHA, '%d/%m/%Y %H:%i:%s'), 'Sin errores en las últimas 24 h') AS ULTIMO_ERROR_FECHA,
+                           COALESCE(t.ULTIMO_ERROR_DISPOSITIVO, '') AS ULTIMO_ERROR_DISPOSITIVO,
+                           COALESCE(t.ULTIMO_ERROR_MENSAJE, '') AS ULTIMO_ERROR_MENSAJE
+                    FROM (
+                        SELECT c.MINUTOS_SIN_SESION_OK, c.ERRORES_ULTIMA_HORA, c.ULTIMO_OK,
+                               c.ULTIMO_ERROR_FECHA, c.ULTIMO_ERROR_DISPOSITIVO, c.ULTIMO_ERROR_MENSAJE, p.X, p.Y, p.H_MIN,
+                               CASE
+                                   WHEN (c.MINUTOS_SIN_SESION_OK &gt;= p.X OR c.ERRORES_ULTIMA_HORA &gt;= p.Y)
+                                        AND COALESCE(e.EN_ALERTA, 0) = 0 THEN 'ALERTA'
+                                   WHEN (c.MINUTOS_SIN_SESION_OK &gt;= p.X OR c.ERRORES_ULTIMA_HORA &gt;= p.Y)
+                                        AND e.EN_ALERTA = 1
+                                        AND TIMESTAMPDIFF(MINUTE, COALESCE(e.ULTIMO_MAIL, e.DESDE, NOW() - INTERVAL 1 YEAR), NOW()) &gt;= p.H_MIN THEN 'RECORDATORIO'
+                                   WHEN NOT (c.MINUTOS_SIN_SESION_OK &gt;= p.X OR c.ERRORES_ULTIMA_HORA &gt;= p.Y)
+                                        AND e.EN_ALERTA = 1 THEN 'RECUPERADO'
+                               END AS TIPO,
+                               CASE
+                                   WHEN (c.MINUTOS_SIN_SESION_OK &gt;= p.X OR c.ERRORES_ULTIMA_HORA &gt;= p.Y)
+                                        AND COALESCE(e.EN_ALERTA, 0) = 1
+                                   THEN CONCAT('[MRED] RECORDATORIO - Fallo integración anomalías GAMAD (', c.MINUTOS_SIN_SESION_OK, ' min sin sesión OK)')
+                                   WHEN (c.MINUTOS_SIN_SESION_OK &gt;= p.X OR c.ERRORES_ULTIMA_HORA &gt;= p.Y)
+                                   THEN CONCAT('[MRED] Fallo integración anomalías GAMAD (', c.MINUTOS_SIN_SESION_OK, ' min sin sesión OK)')
+                                   ELSE '[MRED] RECUPERADO - Integración anomalías GAMAD de nuevo operativa'
+                               END AS ASUNTO
+                        FROM (
+                            SELECT TIMESTAMPDIFF(MINUTE, COALESCE(MAX(s.fecha_ok), NOW() - INTERVAL 1 DAY), NOW()) AS MINUTOS_SIN_SESION_OK,
+                                   MAX(s.fecha_ok) AS ULTIMO_OK,
+                                   (SELECT x.FECHA FROM mred_infolog.adm_mredapi_log x
+                                     WHERE x.PROCESO = 'GamadService.doPostAnRequest' AND x.CODIGO = -1
+                                       AND x.FECHA &gt;= NOW() - INTERVAL 1 DAY
+                                     ORDER BY x.FECHA DESC, x.ID DESC LIMIT 1) AS ULTIMO_ERROR_FECHA,
+                                   (SELECT x.DISPOSITIVO FROM mred_infolog.adm_mredapi_log x
+                                     WHERE x.PROCESO = 'GamadService.doPostAnRequest' AND x.CODIGO = -1
+                                       AND x.FECHA &gt;= NOW() - INTERVAL 1 DAY
+                                     ORDER BY x.FECHA DESC, x.ID DESC LIMIT 1) AS ULTIMO_ERROR_DISPOSITIVO,
+                                   (SELECT LEFT(x.MENSAJE, 300) FROM mred_infolog.adm_mredapi_log x
+                                     WHERE x.PROCESO = 'GamadService.doPostAnRequest' AND x.CODIGO = -1
+                                       AND x.FECHA &gt;= NOW() - INTERVAL 1 DAY
+                                     ORDER BY x.FECHA DESC, x.ID DESC LIMIT 1) AS ULTIMO_ERROR_MENSAJE,
+                                   (SELECT COUNT(*) FROM mred_infolog.adm_mredapi_log e2
+                                     WHERE e2.PROCESO = 'GamadService.doPostAnRequest' AND e2.CODIGO = -1
+                                       AND e2.DISPOSITIVO = 'RESPONSE GAMAD AN (NO OK)'
+                                       AND e2.MENSAJE LIKE 'Respondio con un error%'
+                                       AND e2.FECHA &gt;= NOW() - INTERVAL 1 HOUR) AS ERRORES_ULTIMA_HORA
+                            FROM (
+                                SELECT r.COD_SESSION, MAX(r.FECHA) AS fecha_ok
+                                FROM mred_infolog.adm_mredapi_log r
+                                WHERE r.PROCESO = 'GamadService.doPostAnRequest'
+                                  AND r.FECHA &gt;= NOW() - INTERVAL 1 DAY
+                                GROUP BY r.COD_SESSION
+                                HAVING SUM(r.CODIGO = -1) = 0
+                                   AND SUM(r.DISPOSITIVO = 'REQUEST GAMAD AN') &gt; 0
+                            ) s
+                        ) c
+                        CROSS JOIN (SELECT 30 AS X, 6 AS Y, 120 AS H_MIN) p
+                        LEFT JOIN adm_monitor_estado e ON e.NOMBRE = 'GAMAD_AN'
+                    ) t
+                    WHERE t.TIPO IS NOT NULL" />
+        <errormessage subject="##ROW_ASUNTO##" body="" header="" />
+        <!-- Destinatarios: mismo criterio que monitor_avisos.json (tabla adm_monitor_email; PROCESS = 'ALL' o este checking) -->
+        <email to="(SELECT EMAIL FROM adm_monitor_email WHERE PROCESS IN ('ALL','##CHKNAME##') AND DISABLED=0 AND EMAIL IS NOT NULL)" cc="" bcc="" />
+        <actions execute-actions-for-row="false">
+            <action name="send-mail" use-template="true" path-template="{{MONITOR_PATH}}gamad_an_mail.html">
+                <after-action>
+                    <!-- Actualiza el estado anti-spam SOLO si el mail salio bien (el UPSERT crea la fila la 1a vez) -->
+                    <action name="execute-query"
+                            value="INSERT INTO adm_monitor_estado (NOMBRE, EN_ALERTA, DESDE, ULTIMO_MAIL, ULTIMO_TIPO)
+                                   VALUES ('GAMAD_AN', IF('##ROW_TIPO##'='RECUPERADO', 0, 1), NOW(), NOW(), '##ROW_TIPO##')
+                                   ON DUPLICATE KEY UPDATE
+                                       DESDE = IF('##ROW_TIPO##'='ALERTA', NOW(), DESDE),
+                                       EN_ALERTA = IF('##ROW_TIPO##'='RECUPERADO', 0, 1),
+                                       ULTIMO_MAIL = NOW(),
+                                       ULTIMO_TIPO = '##ROW_TIPO##'" />
+                </after-action>
+            </action>
+            <!-- Latido en adm_monitor_process, igual que el resto de checkings (Ok siempre, aunque la SQL no devuelva filas; Error si falla) -->
+            <action name="execute-query" execute-if-error="false" execute-always="true"
+                    value="INSERT INTO adm_monitor_process (CHECKING,LOGMESSAGE,STARTTIME,SERVER) SELECT '##CHKNAME##' AS CHECKING, 'Ok' AS LOGMESSAGE,SYSDATE() AS STARTTIME,'##APPNAME##' AS SERVER from dual ON DUPLICATE KEY UPDATE  CHECKING=VALUES(CHECKING), LOGMESSAGE=VALUES(LOGMESSAGE), STARTTIME=VALUES(STARTTIME), SERVER=VALUES(SERVER)" />
+            <action name="execute-query" execute-if-error="true"
+                    value="INSERT INTO adm_monitor_process (CHECKING,LOGMESSAGE,STARTTIME,SERVER) SELECT '##CHKNAME##' AS CHECKING, 'Error - ##EXCEPTION##' AS LOGMESSAGE,SYSDATE() AS STARTTIME,'##APPNAME##' AS SERVER from dual ON DUPLICATE KEY UPDATE  CHECKING=VALUES(CHECKING), LOGMESSAGE=VALUES(LOGMESSAGE), STARTTIME=VALUES(STARTTIME), SERVER=VALUES(SERVER)" />
+        </actions>
+    </checking>
+</monitor>

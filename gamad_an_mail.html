@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Integración anomalías GAMAD</title>
+</head>
+<body style="margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;">
+<!-- Plantilla Scriban: usa {{ head.COLUMNA }} (primera y unica fila de la SQL del checking). Sin JSON de SAP. -->
+{{ if head.TIPO == "RECUPERADO" }}
+    {{ color = "#16a34a" }}{{ fondo = "#f0fdf4" }}{{ borde = "#bbf7d0" }}{{ titulo = "Integración recuperada" }}
+{{ else if head.TIPO == "RECORDATORIO" }}
+    {{ color = "#f59e0b" }}{{ fondo = "#fff8e6" }}{{ borde = "#ffe9b8" }}{{ titulo = "Recordatorio: la integración sigue fallando" }}
+{{ else }}
+    {{ color = "#ef4444" }}{{ fondo = "#fff1f2" }}{{ borde = "#ffd7df" }}{{ titulo = "Fallo en la integración de anomalías GAMAD/SAP" }}
+{{ end }}
+<table role="presentation" style="width:100%;border-collapse:collapse;border:0;border-spacing:0;background:#ffffff;">
+  <tr><td align="center" style="padding:0;">
+    <table role="presentation" style="width:640px;border-collapse:collapse;border:1px solid #cccccc;border-spacing:0;text-align:left;">
+
+      <tr><td style="padding:22px 30px;background:{{ color }};color:#ffffff;">
+        <div style="font-size:14px;font-weight:bold;letter-spacing:1px;">({{ head.ENTORNO }})</div>
+        <div style="font-size:12px;letter-spacing:1px;margin-top:4px;">WorkerGamad · GamadService.doPostAnRequest</div>
+        <div style="font-size:20px;font-weight:bold;margin-top:6px;">{{ titulo }}</div>
+      </td></tr>
+
+      <tr><td style="padding:26px 30px 10px 30px;">
+        <table role="presentation" style="width:100%;border-collapse:collapse;background:{{ fondo }};border:1px solid {{ borde }};">
+          <tr>
+            <td style="padding:10px 14px;font-size:14px;color:#333333;">Minutos sin sesión OK</td>
+            <td style="padding:10px 14px;font-size:14px;font-weight:bold;" align="right">{{ head.MINUTOS_SIN_SESION_OK }} <span style="font-weight:normal;color:#666666;">(umbral {{ head.X }})</span></td>
+          </tr>
+          <tr>
+            <td style="padding:10px 14px;font-size:14px;color:#333333;">Errores en la última hora</td>
+            <td style="padding:10px 14px;font-size:14px;font-weight:bold;" align="right">{{ head.ERRORES_ULTIMA_HORA }} <span style="font-weight:normal;color:#666666;">(umbral {{ head.Y }})</span></td>
+          </tr>
+          <tr>
+            <td style="padding:10px 14px;font-size:14px;color:#333333;">Último ciclo correcto (sin errores)</td>
+            <td style="padding:10px 14px;font-size:14px;font-weight:bold;" align="right">{{ head.ULTIMO_CICLO_OK }}</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 14px;font-size:14px;color:#333333;vertical-align:top;">Último error registrado</td>
+            <td style="padding:10px 14px;font-size:14px;font-weight:bold;" align="right">{{ head.ULTIMO_ERROR_FECHA }}
+              {{ if head.ULTIMO_ERROR_DISPOSITIVO != "" }}<div style="font-weight:normal;font-size:12px;color:#666666;">{{ head.ULTIMO_ERROR_DISPOSITIVO | html.escape }}<br>{{ head.ULTIMO_ERROR_MENSAJE | html.escape }}</div>{{ end }}
+            </td>
+          </tr>
+        </table>
+        <p style="font-size:13px;color:#555555;line-height:1.5;">
+          Una sesión es correcta cuando todos sus requests (creación IT_ERDAT y modificación IT_AEDAT) responden sin error.
+          {{ if head.TIPO == "RECORDATORIO" }}Recordatorio: se repite cada {{ head.H_MIN }} min mientras siga en alerta.{{ end }}
+          {{ if head.TIPO == "RECUPERADO" }}Ya hay una sesión correcta reciente y los errores de la última hora están bajo el umbral.{{ end }}
+        </p>
+      </td></tr>
+
+      <tr><td style="padding:0 30px 30px 30px;">
+        <div style="font-size:14px;font-weight:bold;margin:8px 0;">Diagnóstico (copiar y ejecutar en la BD MRED)</div>
+
+        <div style="font-size:13px;margin:10px 0 4px 0;">1) Errores recientes de GamadService.doPostAnRequest (CODIGO = -1); el primero es el último error mostrado arriba</div>
+<pre style="background:#f4f4f4;border:1px solid #dddddd;padding:10px;font-size:12px;font-family:Consolas,monospace;white-space:pre-wrap;">SELECT ID, FECHA, COD_SESSION, DISPOSITIVO, CODIGO, LEFT(MENSAJE, 300) AS MENSAJE
+FROM mred_infolog.adm_mredapi_log
+WHERE PROCESO = 'GamadService.doPostAnRequest'
+  AND CODIGO = -1
+  AND FECHA &gt;= NOW() - INTERVAL 1 DAY
+ORDER BY FECHA DESC
+LIMIT 50;</pre>
+
+        <div style="font-size:13px;margin:10px 0 4px 0;">5) Detalle por COD_SESSION (últimas 2 horas)</div>
+<pre style="background:#f4f4f4;border:1px solid #dddddd;padding:10px;font-size:12px;font-family:Consolas,monospace;white-space:pre-wrap;">SELECT COD_SESSION,
+       MIN(FECHA) AS INICIO,
+       MAX(FECHA) AS FIN,
+       SUM(DISPOSITIVO = 'REQUEST GAMAD AN') AS REQUESTS,
+       SUM(DISPOSITIVO = 'RESPONSE GAMAD AN (OK)') AS RESPONSES_OK,
+       SUM(CODIGO = -1) AS ERRORES,
+       IF(SUM(CODIGO = -1) = 0, 'SESION OK', 'CON ERRORES') AS ESTADO
+FROM mred_infolog.adm_mredapi_log
+WHERE PROCESO = 'GamadService.doPostAnRequest'
+  AND FECHA &gt;= NOW() - INTERVAL 2 HOUR
+GROUP BY COD_SESSION
+ORDER BY INICIO DESC
+LIMIT 30;</pre>
+      </td></tr>
+
+      <tr><td style="padding:18px 30px;background:#333333;">
+        <p style="margin:0;font-size:12px;color:#ffffff;">Mensaje generado automáticamente por el monitor Gamad_AN_Integracion. No responder a este correo.</p>
+      </td></tr>
+
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>

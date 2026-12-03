@@ -43,8 +43,9 @@ DIST = ROOT / "dist"
 # Extensiones que se procesan y se copian a dist/.
 EXTENSIONS = {".xml", ".json", ".html"}
 
-# Los monitor_*.json viven bajo config/ en el servidor.
+# Los monitor_*.json y monitor_*.xml viven bajo config/ en el servidor.
 CONFIG_PREFIX = "monitor_"
+CONFIG_EXTENSIONS = {".json", ".xml"}
 
 # Recursos que se copian sin procesar a la raiz de dist/<entorno>/.
 RESOURCES = ROOT / "resources"
@@ -205,7 +206,7 @@ def discover_resources() -> list[tuple[Path, Path]]:
 
 def destination_for(source: Path, env: str) -> Path:
     """Reparte el fichero en dist/<entorno>/ o dist/<entorno>/config/."""
-    if source.suffix.lower() == ".json" and source.name.startswith(CONFIG_PREFIX):
+    if source.suffix.lower() in CONFIG_EXTENSIONS and source.name.startswith(CONFIG_PREFIX):
         return DIST / env / "config" / source.name
     return DIST / env / source.name
 
